@@ -36,9 +36,9 @@ const PROFILE = {
       title: "Undergraduate Research Assistant",
       logo: "assets/viplab-logo.png",
       meta: "[Vision and Image Processing Lab](https://vip.uwaterloo.ca) · UWaterloo · Sep 2026 – Present",
-      note: "Reinforcement learning for humanoid tennis, supervised by Dr. Yuhao Chen",
+      note: "Reinforcement learning for humanoid tennis, supervised by [Dr. Yuhao Chen](https://yhc-1.github.io/yuhao-chen/)",
       bullets: [
-        "Researching ==reinforcement learning== for _humanoid sports control_ ({y:tennis}) with **Dr. Yuhao Chen**, applying simulation-based training and reward design.",
+        "Researching ==reinforcement learning== for _humanoid sports control_ ({y:tennis}) with **[Dr. Yuhao Chen](https://yhc-1.github.io/yuhao-chen/)**, applying simulation-based training and reward design.",
       ],
     },
     {
