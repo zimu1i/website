@@ -1,5 +1,6 @@
 # Draws og-image.png (1200x627): the link-preview / LinkedIn "Featured" thumbnail for muzi1i.dev,
 # in the site's palette: terminal window, welcome heading, dotted portrait with sparkles, Mini Muzi & Captain.
+# The mascots come from tools/muzi-chibi.png and mascot.js, so the thumbnail always matches the site.
 # Usage: python3 tools/thumbnail.py      (needs Pillow; fonts are in tools/fonts, SIL Open Font License)
 import json, math, os, random, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -59,28 +60,11 @@ t = "muzi@portfolio: ~"
 f = mono(17)
 d.text(((WX0 + WX1) / 2 * S, (WY0 + TB / 2) * S), t, font=f, fill=(107, 114, 153), anchor="mm")
 
-# ---------- Mini Muzi & Captain on the title bar (same pixel art as mascot.js) ----------
-PAL = {"H": (58, 45, 79), "h": (91, 72, 120), "S": (246, 211, 189), "E": (27, 20, 38), "B": (247, 118, 142),
-       "T": (187, 154, 247), "t": (157, 124, 216), "P": (75, 67, 135), "F": (255, 243, 163),
-       "W": (243, 234, 216), "O": (239, 178, 124), "K": (27, 20, 38), "N": (247, 161, 176)}
-MUZI_WAVE = ["...HHHHHH...", "..HHhhHHHH..", ".HHHHHHHHHH.", ".HSSSSSSSSH.", ".HSESSSSESH.", ".HSBSSSSBSH.",
-             ".HHSSSSSSHHS", ".HH..SS..HHS", ".HTTTTTTTTHS", ".HTtTTTTtTH.", "..STTTTTT...", "...TTTTTT...",
-             "....PPPP....", "....PPPP....", "...FFFFFF...", "............"]
-CAT_SIT = ["............", "........O..O", "........OWWO", "........WKWK", "OO.....WWWNW", ".OWWWWWWWWW.",
-           "..WOOWWWOWWW", "..WWWWWWWWWW"]
-def pixels(rows, x0, y_bottom, scale, flip=False):
-    h = len(rows) * scale
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch in PAL:
-                xx = (len(row) - 1 - x) if flip else x
-                d.rectangle(P(x0 + xx * scale, y_bottom - h + y * scale, x0 + (xx + 1) * scale - 0.01, y_bottom - h + (y + 1) * scale - 0.01), fill=PAL[ch])
-base = WY0 + TB - 1.5
-pixels(CAT_SIT, 880, base, 2.4, flip=True)
-pixels(MUZI_WAVE, 920, base, 3.2)
-bx, by = 963, WY0 + 12          # speech bubble
-d.rounded_rectangle(P(bx, by, bx + 52, by + 22), 9 * S, fill=(22, 28, 54), outline=BORDER, width=2 * S)
-d.text(((bx + 26) * S, (by + 11) * S), "hi!", font=mono(13, 500), fill=FG, anchor="mm")
+# ---------- speech bubble for Mini Muzi (the sprites are pasted after downscaling, see the end) ----------
+MX, MY, MSCALE = 668, WY1 - 20, 3          # Muzi's left edge, the feet line, pixel scale
+bx, by = MX + 8, MY - 160            # above her head
+d.rounded_rectangle(P(bx, by, bx + 58, by + 26), 10 * S, fill=(22, 28, 54), outline=BORDER, width=2 * S)
+d.text(((bx + 29) * S, (by + 13) * S), "hi!", font=mono(15, 500), fill=FG, anchor="mm")
 
 # ---------- heading ----------
 x0, y = WX0 + 50, WY0 + TB + 86
@@ -137,5 +121,20 @@ for r in range(rows):
                 d.ellipse(P(x - rad, y - rad, x + rad, y + rad), fill=YELLOW + (int(255 * (0.35 + 0.6 * best)),))
 
 out = img.resize((W, H), Image.LANCZOS)
+
+# ---------- Mini Muzi & Captain (same sprites as mascot.js), pasted at a whole-number scale so they stay crisp ----------
+JS = open(os.path.join(ROOT, "mascot.js")).read()
+PAL = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in re.findall(r'\b([A-Z]): "(#[0-9a-f]{6})"', JS)}
+cat_js = JS[JS.index("const CAT = {"):]
+CAT_SIT = re.findall(r'"([.A-Z]+)"', re.search(r"sit: \[(.*?)\]", cat_js, re.S).group(1))
+cat = Image.new("RGBA", (len(CAT_SIT[0]), len(CAT_SIT)), (0, 0, 0, 0))
+for y, row in enumerate(CAT_SIT):
+    for x, ch in enumerate(row):
+        if ch in PAL: cat.putpixel((x, y), PAL[ch] + (255,))
+muzi = Image.open(os.path.join(ROOT, "tools", "muzi-chibi.png")).convert("RGBA")
+up = lambda im: im.resize((im.width * MSCALE, im.height * MSCALE), Image.NEAREST)
+muzi, cat = up(muzi), up(cat)
+out.paste(muzi, (MX, MY - muzi.height), muzi)
+out.paste(cat, (MX - cat.width - 6, MY - cat.height), cat)
 out.save(os.path.join(ROOT, "og-image.png"), optimize=True)
 print("saved og-image.png", out.size)
