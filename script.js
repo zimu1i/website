@@ -55,6 +55,14 @@ const PROFILE = {
   ],
   projects: [
     {
+      title: "Warehouse Perception Failure Explorer",
+      date: "Oct 2026",
+      link: "https://github.com/zimu1i/warehouse-perception-failure-explorer",
+      image: "assets/projects/warehouse-perception.jpg",
+      desc: "Fine-tuned a ==Faster R-CNN== on three warehouses, then ranked images from two unseen ones for human review by **flip instability**: how much the detector disagrees with itself on a mirrored copy, without ever reading labels. The top 50 held {y:32 failures vs ~8 at random}, and a density-matched baseline showed an honest **~1.6x** gain. Includes a Streamlit review viewer and **79 tests**.",
+      tech: ["PyTorch", "torchvision", "DuckDB", "Streamlit", "pytest"],
+    },
+    {
       title: "Transformer from Scratch in JAX",
       date: "Sep 2026",
       link: "https://github.com/zimu1i/jax-transformer",
