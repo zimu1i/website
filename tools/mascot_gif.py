@@ -1,5 +1,5 @@
 # Renders mascot-banner.gif: a looping terminal-strip banner with Mini Muzi walking
-# (and Captain the cat trotting behind), using the same sprites as mascot.js.
+# (and Captain the cat trotting behind), using the sprites in tools/mascot.js.
 # Muzi is the chibi in tools/muzi-chibi.png; she hop-steps while walking and sways to wave.
 # Usage: python3 tools/mascot_gif.py        (needs Pillow; font in tools/fonts)
 import os, re
@@ -10,8 +10,8 @@ FONT = ImageFont.truetype(os.path.join(ROOT, "tools", "fonts", "FiraCode.ttf"), 
 
 BG, BAR, BORDER, MUTED, YELLOW, PURPLE = (13, 18, 36), (13, 18, 36), (42, 40, 119), (107, 114, 153), (255, 243, 163), (187, 154, 247)
 
-# Captain's frames and colors are read straight from mascot.js so the two never drift apart
-JS = open(os.path.join(ROOT, "mascot.js")).read()
+# Captain's frames and colors are read from tools/mascot.js (the pixel-art source for both mascots)
+JS = open(os.path.join(ROOT, "tools", "mascot.js")).read()
 _cat = JS[JS.index("const CAT = {"):]
 _cat = _cat[:_cat.index("\n  };")]
 CAT = {m.group(1)[4]: re.findall(r'"([.A-Z]+)"', m.group(2))      # walkA -> "A", walkB -> "B"
