@@ -1,6 +1,6 @@
 # Draws the LegalMind and QubotTalent project banners (1100x500): white explainer figures in the same
 # soft palette as the JAX attention diagram, each showing how its project works.
-#   LegalMind: a rank-fusion chart. Provisions flow from the BM25 and dense rankings into the fused RRF list.
+#   LegalMind: an example question, the ranked provisions with BM25 and dense scores, and the cited answer.
 #   QubotTalent: 2,922 dots, one per profile, before and after scoring, with the 15% human-review sample marked.
 # Numbers in captions come from the project write-ups; the example query's ranks are illustrative.
 # Usage: python3 tools/project_banners.py      (needs Pillow; uses macOS Arial)
@@ -52,64 +52,71 @@ def save(img, name):
     img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets", "projects", name))
     print("saved", name)
 
-# ---------------- LegalMind: two rankings fused with reciprocal rank fusion ----------------
-img, d = canvas("LegalMind: two rankers, one fused answer",
-                "Hybrid retrieval over the Canada Business Corporations Act, with every citation checked.")
-COLOR = {"s. 122(1)": PEACH, "s. 122(2)": BLUE, "s. 120(1)": LAVENDER, "s. 124(1)": SAGE, "s. 241(2)": CORAL, "s. 105(1)": LIGHT}
-NOTE = {"s. 122(1)": "duty of care", "s. 122(2)": "duty to comply", "s. 120(1)": "disclosure of interest",
-        "s. 124(1)": "indemnification", "s. 241(2)": "oppression remedy"}
-bm25 = ["s. 122(2)", "s. 122(1)", "s. 120(1)", "s. 124(1)", "s. 105(1)"]
-dense = ["s. 122(1)", "s. 120(1)", "s. 122(2)", "s. 241(2)", "s. 124(1)"]
-rrf = {}
-for ranking in (bm25, dense):                # reciprocal rank fusion, k = 60
-    for r, p in enumerate(ranking, 1):
-        rrf[p] = rrf.get(p, 0) + 1 / (60 + r)
-fused = sorted(rrf, key=rrf.get, reverse=True)[:5]
+# ---------------- LegalMind: a question, hybrid retrieval, and a cited answer ----------------
+img, d = canvas("LegalMind: hybrid retrieval with checked citations",
+                "Question answering over the Canada Business Corporations Act, built without a RAG framework.")
+OK_GREEN, BROWN = (52, 96, 66), (172, 127, 85)
+PANEL_FILL, PANEL_LINE = (250, 250, 252), (226, 229, 235)
 
-# the example question
-qw = 470
-d.rounded_rectangle(P(550 - qw / 2, 80, 550 + qw / 2, 114), 17 * S, fill=(255, 246, 230), outline=(226, 205, 168), width=S)
-say(d, (550, 97), "“What duties do directors owe the corporation?”", 14, INK)
+def check(x, y, color=OK_GREEN):             # a drawn check mark (Arial has no ✓)
+    d.line(P(x, y, x + 5, y + 5, x + 15, y - 6), fill=color, width=int(2.5 * S), joint="curve")
 
-TOP, STEP, CH = 176, 46, 32                  # first row, row spacing, chip height
-LX, MX, RX = 150, 550, 950                   # BM25 column, fused column, dense column
-CW, FW = 110, 230                            # side chip width, fused chip width
-say(d, (LX, 140), "BM25", 15, INK, True); say(d, (LX, 158), "keyword ranking", 12, GRAY)
-say(d, (RX, 140), "dense", 15, INK, True); say(d, (RX, 158), "embedding ranking", 12, GRAY)
-say(d, (MX, 140), "fused (RRF)", 15, INK, True); say(d, (MX, 158), "score = Σ 1 / (k + rank)", 12, GRAY)
-row_y = lambda i: TOP + i * STEP + CH / 2
+def cite(x, y, t, size=13):                  # a citation chip, returns its width
+    tw = d.textlength(t, font=font(size, True)) / S
+    d.rounded_rectangle(P(x, y - size * 0.95, x + tw + 16, y + size * 0.95), 7 * S, fill=mix(PEACH, 0.55), outline=PEACH, width=int(1.5 * S))
+    say(d, (x + 8, y), t, size, INK, True, "lm")
+    return tw + 16
 
-for i, p in enumerate(bm25):                 # flows: BM25 -> fused, dense -> fused
-    if p in fused: bezier(d, (LX + CW / 2, row_y(i)), (MX - FW / 2, row_y(fused.index(p))), mix(COLOR[p], 0.15))
-for i, p in enumerate(dense):
-    if p in fused: bezier(d, (RX - CW / 2, row_y(i)), (MX + FW / 2, row_y(fused.index(p))), mix(COLOR[p], 0.15))
+# the question
+d.rounded_rectangle(P(330, 80, 770, 112), 16 * S, fill=(255, 246, 230), outline=(226, 205, 168), width=S)
+say(d, (550, 96), "“What duties do directors owe the corporation?”", 14, INK)
+arrow(d, (430, 113), (300, 138)); arrow(d, (670, 113), (800, 138))
 
-def chip(cx, i, p, w, wide=False):
-    y = TOP + i * STEP
-    c = COLOR[p]
-    d.rounded_rectangle(P(cx - w / 2, y, cx + w / 2, y + CH), 9 * S, fill=mix(c, 0.55), outline=c, width=2 * S)
-    if wide:
-        say(d, (cx - w / 2 + 14, y + CH / 2), f"{i + 1}", 13, GRAY, True, "lm")
-        say(d, (cx - w / 2 + 34, y + CH / 2), p, 13.5, INK, True, "lm")
-        say(d, (cx + w / 2 - 12, y + CH / 2), NOTE[p], 12, GRAY, False, "rm")
-    else:
-        say(d, (cx, y + CH / 2), p, 13.5, INK if p in fused else GRAY, True)
+# hybrid retrieval
+L0, L1, T0, T1 = 40, 545, 140, 412
+d.rounded_rectangle(P(L0, T0, L1, T1), 14 * S, fill=PANEL_FILL, outline=PANEL_LINE, width=int(1.5 * S))
+say(d, (L0 + 22, T0 + 26), "hybrid retrieval", 15, INK, True, "lm")
+say(d, (L1 - 22, T0 + 26), "BM25 + dense → RRF", 12, GRAY, False, "rm")
+rows = [("s. 122(1)", "Duty of care of directors", 0.92, 0.88),
+        ("s. 122(2)", "Duty to comply", 0.71, 0.64),
+        ("s. 120(1)", "Disclosure of interest", 0.48, 0.57)]
+for i, (c, note, bm, dn) in enumerate(rows):
+    y = T0 + 72 + i * 70
+    say(d, (L0 + 26, y), str(i + 1), 14, GRAY, True)
+    cite(L0 + 44, y, c)
+    say(d, (L0 + 150, y), note, 14, INK, False, "lm")
+    for j, (v, col, lab) in enumerate(((bm, BLUE, "bm25"), (dn, LAVENDER, "dense"))):
+        by = y + 22 + j * 12
+        d.rounded_rectangle(P(L0 + 150, by, L0 + 150 + 270, by + 6), 3 * S, fill=(234, 236, 241))
+        d.rounded_rectangle(P(L0 + 150, by, L0 + 150 + 270 * v, by + 6), 3 * S, fill=col)
+        say(d, (L0 + 430, by + 3), lab, 10.5, GRAY, False, "lm")
 
-for i, p in enumerate(bm25): chip(LX, i, p, CW)
-for i, p in enumerate(dense): chip(RX, i, p, CW)
-for i, p in enumerate(fused): chip(MX, i, p, FW, wide=True)
-say(d, (LX, TOP + 5 * STEP + 2), "lowest fused score: dropped", 11.5, GRAY)
+# hand-off to the generator
+arrow(d, (L1 + 6, (T0 + T1) / 2), (588, (T0 + T1) / 2))
+say(d, (566, (T0 + T1) / 2 - 16), "top 3", 11, TEAL, True)
 
-# the answer, built from the top fused provisions
-arrow(d, (MX, TOP + 5 * STEP - 8), (MX, 418))
-d.rounded_rectangle(P(MX - 270, 420, MX + 270, 452), 16 * S, fill=(236, 246, 239), outline=SAGE, width=2 * S)
-s1, s2, ok = "answer cites s. 122(1)(a) and (b)", "every citation was retrieved", (52, 96, 66)
-w1, w2 = (d.textlength(t, font=font(13, True)) / S for t in (s1, s2))
-x = MX - (w1 + 44 + w2) / 2
-say(d, (x, 436), s1, 13, ok, True, "lm")
-d.line(P(x + w1 + 18, 436, x + w1 + 23, 441, x + w1 + 33, 430), fill=ok, width=int(2.5 * S), joint="curve")   # a drawn check mark
-say(d, (x + w1 + 44, 436), s2, 13, ok, True, "lm")
-say(d, (W / 2, 482), "On the labelled evaluation set, hybrid retrieval raised hit@3 from 0.65 to 0.96 and MRR from 0.61 to 0.82.", 12.5, GRAY)
+# the answer
+R0, R1 = 592, 1060
+d.rounded_rectangle(P(R0, T0, R1, T1), 14 * S, fill=(246, 250, 247), outline=SAGE, width=int(1.5 * S))
+say(d, (R0 + 22, T0 + 26), "answer", 15, INK, True, "lm")
+for i, ln in enumerate(("Directors must act honestly and in good faith",
+                        "with a view to the best interests of the",
+                        "corporation, and use the care, diligence and",
+                        "skill of a reasonably prudent person.")):
+    say(d, (R0 + 22, T0 + 64 + i * 26), ln, 15, INK, False, "lm")
+x = R0 + 22
+x += cite(x, T0 + 186, "s. 122(1)(a)") + 10
+cite(x, T0 + 186, "s. 122(1)(b)")
+check(R0 + 24, T0 + 230)
+say(d, (R0 + 48, T0 + 228), "every citation was retrieved", 14, OK_GREEN, True, "lm")
+
+# results
+x = 40
+for label, before, after in (("hit@3", "0.65", "0.96"), ("MRR", "0.61", "0.82")):
+    say(d, (x, 452), label + "  ", 15, GRAY, False, "lm"); x += d.textlength(label + "  ", font=font(15)) / S
+    say(d, (x, 452), before + "  →  ", 15, GRAY, False, "lm"); x += d.textlength(before + "  →  ", font=font(15)) / S
+    say(d, (x, 452), after, 15, BROWN, True, "lm"); x += d.textlength(after, font=font(15, True)) / S + 40
+say(d, (1060, 452), "1,125 provisions indexed", 15, GRAY, False, "rm")
 save(img, "legal-mind-rag.png")
 
 # ---------------- QubotTalent: 2,922 profiles, scored and sorted, with a human-review sample ----------------
