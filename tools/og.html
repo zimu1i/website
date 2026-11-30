@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- The link-preview card (LinkedIn, iMessage, Slack, X). tools/og_image.sh captures it at 1200x627 into og-image.png. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg: #0d1224; --fg: #c0caf5; --muted: #8b93b8; --dim: #565d85; --purple: #bb9af7; --yellow: #fff3a3; --orange: #ff9e64; --line: #1f2147; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 627px; overflow: hidden; background: var(--bg); color: var(--muted); font-family: Inter, system-ui, sans-serif;
+         background-image: radial-gradient(600px 320px at 92% -10%, rgba(187, 154, 247, 0.22), transparent 70%); }
+  .wrap { position: absolute; inset: 0; padding: 58px 64px; display: grid; grid-template-columns: 1fr 430px; gap: 40px; }
+  .prompt { font: 500 20px "Fira Code", monospace; color: var(--dim); }
+  .prompt .l { color: var(--orange); } .prompt .p { color: var(--purple); } .prompt .a { color: var(--yellow); }
+  .name { display: flex; align-items: flex-end; gap: 22px; margin-top: 10px; }
+  h1 { font: 700 84px "Fira Code", monospace; color: var(--yellow); letter-spacing: -0.03em; line-height: 0.95; }
+  h1 span { color: var(--purple); }
+  .pets { display: flex; align-items: flex-end; gap: 8px; padding-bottom: 4px; }
+  .pets img { image-rendering: pixelated; }
+  .tag { font-size: 25px; color: var(--fg); margin-top: 26px; line-height: 1.45; }
+  .tag b { color: var(--purple); font-weight: 600; }
+  .roles { margin-top: 34px; border-left: 2px solid var(--line); padding-left: 20px; display: grid; gap: 16px; }
+  .role { display: flex; align-items: center; gap: 16px; font-size: 20px; color: var(--fg); }
+  .role img { width: 40px; height: 40px; object-fit: contain; }
+  .role small { display: block; font: 15px "Fira Code", monospace; color: var(--dim); margin-top: 2px; }
+  .url { position: absolute; left: 64px; bottom: 44px; font: 500 22px "Fira Code", monospace; color: var(--fg); }
+  .url .l { color: var(--orange); } .url .a { color: var(--yellow); }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
+  .side img { width: 100%; aspect-ratio: 20 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  .side img.fit { object-fit: contain; background: #fff; }
+  .side .label { grid-column: 1 / -1; font: 500 16px "Fira Code", monospace; color: var(--purple); }
+  .side .label .l { color: var(--orange); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="prompt"><span class="l">λ</span> :: <span class="p">~</span> <span class="a">&gt;&gt;</span> whoami</div>
+    <div class="name">
+      <h1>muzi li<span>_</span></h1>
+      <div class="pets"><img src="muzi-chibi.png" width="75" height="123" alt="" /><img src="captain-sit.png" width="60" height="51" alt="" /></div>
+    </div>
+    <p class="tag">Data Science @ UWaterloo<br /><b>reinforcement learning · ML · retrieval</b></p>
+    <div class="roles">
+      <div class="role"><img src="../assets/rockwell-logo.png" alt="" /><div>Rockwell Automation<small>incoming robotics research intern · 2027</small></div></div>
+      <div class="role"><img src="../assets/viplab-logo-clear.png" alt="" /><div>Vision and Image Processing Lab<small>research assistant · RL for humanoid tennis</small></div></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="label"><span class="l">λ</span> ~/projects</div>
+    <img src="../assets/projects/warehouse-perception.jpg" alt="" />
+    <img class="fit" src="../assets/projects/jax-transformer.svg" alt="" />
+    <img src="../assets/projects/legal-mind-rag.png" alt="" />
+    <img src="../assets/projects/render-denoiser.png" alt="" />
+    <img src="../assets/projects/wimbledon.jpg" alt="" />
+    <img src="../assets/projects/qubottalent.png" alt="" />
+  </div>
+  <div class="url"><span class="l">λ</span> <span class="a">&gt;&gt;</span> muzi1i.dev</div>
+</div>
+</body>
+</html>

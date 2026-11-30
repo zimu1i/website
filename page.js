@@ -1,0 +1,27 @@
+// Photo viewer for the photography section: click a thumbnail to see it large (arrow keys / Esc work too).
+
+// ---------- photo viewer ----------
+(function () {
+  const thumbs = [...document.querySelectorAll(".photo")];
+  const box = document.getElementById("lightbox");
+  if (!thumbs.length || !box) return;
+  const img = box.querySelector("img"), cap = box.querySelector("figcaption");
+  let i = 0;
+  const show = (k) => {
+    i = (k + thumbs.length) % thumbs.length;
+    img.src = thumbs[i].dataset.full;
+    img.alt = cap.textContent = thumbs[i].dataset.caption;
+  };
+  thumbs.forEach((t, k) => t.addEventListener("click", () => { show(k); box.hidden = false; }));
+  const close = () => { box.hidden = true; img.removeAttribute("src"); };
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-prev").addEventListener("click", () => show(i - 1));
+  box.querySelector(".lb-next").addEventListener("click", () => show(i + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+})();
