@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Muzi Li</title>
-  <link rel="icon" href="favicon.ico?v=20261208095223" sizes="any" />
-  <link rel="icon" href="favicon-32.png?v=20261208095223" type="image/png" sizes="32x32" />
-  <link rel="icon" href="favicon.svg?v=20261208095223" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261208095223" />
+  <link rel="icon" href="favicon.ico?v=20261208115050" sizes="any" />
+  <link rel="icon" href="favicon-32.png?v=20261208115050" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.svg?v=20261208115050" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261208115050" />
   <meta name="theme-color" content="#0d1224" />
   <meta name="description" content="Muzi Li: Data Science at UWaterloo, reinforcement learning, ML and retrieval." />
   <!-- link previews (LinkedIn, iMessage, Slack, X...): image made by tools/og_image.sh -->
@@ -114,6 +114,8 @@
   /* experience: what I did + tags */
   .did { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
   .did li { margin: 2px 0; } .did li::marker { color: var(--purple); }
+  /* on wide screens, bullets stay on one line and may run under the date column */
+  @media (min-width: 1000px) { .row > div { min-width: 0; } .did li { white-space: nowrap; } }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .tags span { font: 12px "Fira Code", monospace; color: var(--purple); border: 1px solid rgba(187, 154, 247, 0.3); padding: 0 8px; border-radius: 999px; }
 
@@ -130,6 +132,8 @@
   .photo { position: relative; }
   .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; font: 12px "Fira Code", monospace; color: #fff; text-align: left;
          background: linear-gradient(transparent, rgba(5, 8, 20, 0.85)); }
+  .cap { opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.25s; }
+  .photo:hover .cap, .photo:focus-visible .cap { opacity: 1; transform: none; }
   .chat { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 28px; }
   .chat h3 { margin: 0 0 6px; font: 700 22px "Fira Code", monospace; color: var(--yellow); }
   .chat h3 span { color: var(--purple); }
@@ -230,6 +234,6 @@
   <figure><img alt="" /><figcaption></figcaption></figure>
   <button class="lb-btn lb-next" aria-label="Next photo">›</button>
 </div>
-<script src="page.js?v=20261208095223"></script>
+<script src="page.js?v=20261208115050"></script>
 </body>
 </html>
