@@ -1,4 +1,4 @@
-// Photo viewer for the photography section: click a thumbnail to see it large (arrow keys / Esc work too).
+// Photo viewer for the photography section (click a thumbnail to see it large; arrow keys and Esc work too), and the sidebar's jump-to nav.
 
 // ---------- photo viewer ----------
 (function () {
@@ -24,4 +24,19 @@
     if (e.key === "ArrowLeft") show(i - 1);
     if (e.key === "ArrowRight") show(i + 1);
   });
+})();
+
+// ---------- jump-to nav: highlight the section being read ----------
+(function () {
+  const links = [...document.querySelectorAll(".toc a")];
+  if (!links.length) return;
+  const heads = links.map((a) => document.querySelector(a.getAttribute("href")));
+  const update = () => {
+    // the current section is the last heading that has scrolled above 40% of the window
+    let k = 0;
+    heads.forEach((h, j) => { if (h && h.getBoundingClientRect().top < innerHeight * 0.4) k = j; });
+    links.forEach((a, j) => a.classList.toggle("on", j === k));
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
 })();
