@@ -1,4 +1,4 @@
-// Photo viewer for the photography section (click a thumbnail to see it large; arrow keys and Esc work too), and the sidebar's jump-to nav.
+// Photo viewer for the photography section (click a thumbnail to see it large; arrow keys and Esc work too), the sidebar's jump-to nav, and the light/dark switch.
 
 // ---------- photo viewer ----------
 (function () {
@@ -39,4 +39,22 @@
   };
   addEventListener("scroll", update, { passive: true });
   update();
+})();
+
+// ---------- sun / moon button: switch between dark and light, and remember the choice ----------
+(function () {
+  const btn = document.querySelector(".theme");
+  if (!btn) return;
+  const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const light = root.dataset.theme === "light";
+    btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    if (meta) meta.content = light ? "#f5f1fa" : "#16111d";
+  };
+  btn.addEventListener("click", () => {
+    if (root.dataset.theme === "light") delete root.dataset.theme; else root.dataset.theme = "light";
+    try { localStorage.setItem("theme", root.dataset.theme || "dark"); } catch (e) {}
+    sync();
+  });
+  sync();
 })();
