@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Muzi Li</title>
-  <link rel="icon" href="favicon.ico?v=20261211083545" sizes="any" />
-  <link rel="icon" href="favicon-32.png?v=20261211083545" type="image/png" sizes="32x32" />
-  <link rel="icon" href="favicon.svg?v=20261211083545" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211083545" />
+  <link rel="icon" href="favicon.ico?v=20261211084056" sizes="any" />
+  <link rel="icon" href="favicon-32.png?v=20261211084056" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.svg?v=20261211084056" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211084056" />
   <meta name="theme-color" content="#111216" />
   <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
   <meta name="description" content="Muzi Li: Data Science at UWaterloo, reinforcement learning, ML and retrieval." />
@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://muzi1i.dev/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="627" />
-  <meta property="og:image:alt" content="Muzi Li's portfolio page with pixel Muzi and Captain the cat" />
+  <meta property="og:image:alt" content="Muzi Li: Data Science at UWaterloo, work and projects" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://muzi1i.dev/og-image.png" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
@@ -77,12 +77,12 @@
 
   /* photos: a roll of film that scrolls sideways */
   .filmwrap { position: relative; }
-  .film { position: relative; background: var(--film); border-radius: 4px; padding: 24px 0 22px; overflow-x: auto; scrollbar-width: none; }
+  .film { position: relative; background: var(--film); border-radius: 4px; padding: 0; overflow-x: auto; scrollbar-width: none; }
   .film::-webkit-scrollbar { display: none; }
-  .holes { position: absolute; left: 0; height: 9px; width: 1900px; pointer-events: none; border-radius: 2px;
+  .holes { position: absolute; left: 0; right: 0; height: 9px; pointer-events: none; border-radius: 2px;
            background: repeating-linear-gradient(90deg, transparent 0 9px, var(--bg) 9px 19px, transparent 19px 28px); }
   .holes.t { top: 8px; } .holes.b { bottom: 7px; }
-  .frames { display: flex; gap: 12px; padding: 0 16px; width: max-content; }
+  .frames { position: relative; display: flex; gap: 12px; padding: 24px 16px 22px; width: max-content; }
   .photo { padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
   .photo img { width: 200px; height: 134px; object-fit: cover; display: block; border-radius: 2px; transition: filter 0.2s; }
   .photo:hover img { filter: brightness(1.12); }
@@ -158,8 +158,8 @@
     <section class="sec">
       <div class="lab"><b>03</b> / photos</div>
       <div>
-        <div class="filmwrap"><div class="film"><div class="holes t"></div><div class="holes b"></div>
-          <div class="frames">
+        <div class="filmwrap"><div class="film">
+          <div class="frames"><div class="holes t"></div><div class="holes b"></div>
             <button class="photo" data-full="assets/photos/notre-dame.jpg" data-caption="Notre-Dame Basilica, Montréal"><img src="assets/photos/notre-dame-thumb.jpg" alt="Notre-Dame Basilica, Montréal" loading="lazy" /><span>01A notre-dame</span></button>
             <button class="photo" data-full="assets/photos/fountain-statue.jpg" data-caption="Lamplight and reflections"><img src="assets/photos/fountain-statue-thumb.jpg" alt="Lamplight and reflections" loading="lazy" /><span>02A lamplight</span></button>
             <button class="photo" data-full="assets/photos/bernese.jpg" data-caption="Best friend"><img src="assets/photos/bernese-thumb.jpg" alt="Best friend" loading="lazy" /><span>03A best friend</span></button>
@@ -167,7 +167,7 @@
             <button class="photo" data-full="assets/photos/oratory.jpg" data-caption="Saint Joseph&#39;s Oratory, Montréal"><img src="assets/photos/oratory-thumb.jpg" alt="Saint Joseph&#39;s Oratory, Montréal" loading="lazy" /><span>05A the oratory</span></button>
             <button class="photo" data-full="assets/photos/maple-taffy.jpg" data-caption="Maple taffy on snow"><img src="assets/photos/maple-taffy-thumb.jpg" alt="Maple taffy on snow" loading="lazy" /><span>06A maple taffy</span></button>
             <button class="photo" data-full="assets/photos/pool-hall.jpg" data-caption="Pool hall after dark"><img src="assets/photos/pool-hall-thumb.jpg" alt="Pool hall after dark" loading="lazy" /><span>07A pool hall</span></button>
-            <button class="photo" data-full="assets/photos/black-lab.jpg" data-caption="Hello there"><img src="assets/photos/black-lab-thumb.jpg" alt="Hello there" loading="lazy" /><span>08A hello there</span></button>
+            <button class="photo" data-full="assets/photos/black-lab.jpg" data-caption="Hello there"><img src="assets/photos/black-lab-thumb.jpg" alt="Hello there" loading="lazy" style="object-position: 50% 22%" /><span>08A hello there</span></button>
           </div>
         </div></div>
         <div class="more">scroll the roll &rarr; · click a frame to enlarge</div>
@@ -187,6 +187,6 @@
   <figure><img alt="" /><figcaption></figcaption></figure>
   <button class="lb-btn lb-next" aria-label="Next photo">›</button>
 </div>
-<script src="page.js?v=20261211083545"></script>
+<script src="page.js?v=20261211084056"></script>
 </body>
 </html>
