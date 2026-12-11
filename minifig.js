@@ -89,7 +89,7 @@ async function main() {
   const apart = () => onFig || touchOpen || !!rowHot;
 
   function frame() {
-    const w = host.clientWidth, h = host.clientHeight;
+    const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
     if (w !== sizeW || h !== sizeH) { sizeW = w; sizeH = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
     // camera: assembled the figure sits low in the column; apart it pulls back to fit the lifted hair
     const ease = k * k * (3 - 2 * k);
