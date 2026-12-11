@@ -39,17 +39,19 @@ footer { margin-top: 70px; padding-top: 22px; border-top: 1px solid var(--line);
 footer .heart { color: var(--red); }
 
 /* ---------- home: the giant name, the minifig, two side columns ---------- */
-.build { position: relative; margin-top: 18px; display: grid; grid-template-columns: 1fr 380px 1fr; align-items: end; gap: 30px; padding-bottom: 10px; }
+.build { position: relative; margin-top: 18px; display: grid; grid-template-columns: 1fr 380px 1fr; align-items: end; gap: 20px; padding-bottom: 10px; }
 .giant { position: absolute; left: 0; right: 0; top: 40px; margin: 0; text-align: center; font: 400 250px/1 "DM Serif Display", serif; letter-spacing: -0.02em;
   pointer-events: none; user-select: none; -webkit-user-select: none; }
 .giant b { font-weight: 400; }
 .giant .li { color: transparent; -webkit-text-stroke: 1.5px var(--li-stroke); }
 .side { position: relative; padding-bottom: 50px; }
+.side:not(.r) { padding-bottom: 16px; } /* the intro is the taller column: keep it clear of the big name */
 .side h2 { margin: 0 0 6px; font: 400 26px "DM Serif Display", serif; color: var(--fg); }
 .lede { margin: 0; color: var(--fg); }
-dl { margin: 26px 0 0; display: grid; grid-template-columns: 64px 1fr; gap: 10px 0; }
+dl { margin: 16px 0 0; display: grid; grid-template-columns: 54px 1fr; gap: 5px 0; }
 dt { font: 12px/2.3 "Fira Code", monospace; color: var(--faint); }
-dd { margin: 0; } dd b { font-weight: 400; color: var(--fg); }
+dd { margin: 0; font-size: 15px; line-height: 1.55; } dd b { font-weight: 400; color: var(--fg); }
+dd + dd { grid-column: 2; } /* a second entry under the same label */
 
 .center { position: relative; height: 640px; }
 /* the minifig is a live 3D model (three.js + LDraw parts) drawn into a canvas that fills the column */
@@ -73,6 +75,7 @@ dd { margin: 0; } dd b { font-weight: 400; color: var(--fg); }
 .project { display: block; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); transition: transform .25s, border-color .25s; }
 a.project:hover { transform: translateY(-3px); border-color: var(--faint); }
 .project img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #fff; border-bottom: 1px solid var(--line); }
+.project img.fit { object-fit: contain; } /* diagrams: show all of it, the white card fills the rest */
 .project .body { padding: 16px 20px 18px; }
 .project h3 { margin: 0; font: 500 18px Outfit, sans-serif; color: var(--fg); }
 .project p { margin: 4px 0 0; color: var(--dim); font-size: 15px; line-height: 1.55; }
