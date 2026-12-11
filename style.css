@@ -46,6 +46,7 @@ footer .heart { color: var(--red); }
 .giant .li { color: transparent; -webkit-text-stroke: 1.5px var(--li-stroke); }
 .side { position: relative; padding-bottom: 50px; }
 .side:not(.r) { padding-bottom: 16px; } /* the intro is the taller column: keep it clear of the big name */
+.side.r { padding-left: clamp(24px, 9vw - 24px, 106px); } /* room for the light-mode plant beside the figure */
 .side h2 { margin: 0 0 6px; font: 400 26px "DM Serif Display", serif; color: var(--fg); }
 .lede { margin: 0; color: var(--fg); }
 dl { margin: 16px 0 0; display: grid; grid-template-columns: 54px 1fr; gap: 5px 0; }
@@ -106,7 +107,7 @@ a.project:hover { transform: translateY(-3px); border-color: var(--faint); }
   .giant { position: relative; top: 0; font-size: clamp(84px, 24vw, 160px); order: 0; }
   .center { order: 1; height: min(560px, 130vw); margin-top: -30px; }
   .side { order: 2; padding-bottom: 0; margin-top: 28px; }
-  .side.r { order: 3; }
+  .side.r { order: 3; padding-left: 0; }
   .page-title { font-size: 48px; margin-top: 44px; }
   .projects { grid-template-columns: 1fr; }
 }
