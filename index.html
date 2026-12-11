@@ -4,179 +4,60 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Muzi Li</title>
-  <link rel="icon" href="favicon.ico?v=20261211085300" sizes="any" />
-  <link rel="icon" href="favicon-32.png?v=20261211085300" type="image/png" sizes="32x32" />
-  <link rel="icon" href="favicon.svg?v=20261211085300" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211085300" />
-  <meta name="theme-color" content="#111216" />
+<meta name="description" content="Muzi Li: Data Science at UWaterloo, building robots that learn." />
+  <link rel="icon" href="favicon.ico?v=20261211122717" sizes="any" />
+  <link rel="icon" href="favicon-32.png?v=20261211122717" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.svg?v=20261211122717" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211122717" />
+  <meta name="theme-color" content="#1a1918" />
   <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
-  <meta name="description" content="Muzi Li: Data Science at UWaterloo, reinforcement learning, ML and retrieval." />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  /* dark is the default; the light/dark pill switches to the butter-paper light theme */
-  :root { --bg: #111216; --fg: #e8e8ee; --muted: #a2a4b3; --faint: #7c7f8f; --line: #25262f; --accent: #b79cff; --name: #ffe08a; --soft: #191a20; --film: #23242c; }
-  :root[data-theme="light"] { --bg: #fffbea; --fg: #22201a; --muted: #6a6450; --faint: #8f8970; --line: #efe7c8; --accent: #6a45d6; --name: #22201a; --soft: #f8f0cf; --film: #141418; color-scheme: light; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.65 Inter, system-ui, sans-serif; transition: background-color 0.3s, color 0.3s; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 72px 32px 48px; }
-  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 0.2s, color 0.2s; }
-  a:hover { border-color: var(--accent); }
-
-  /* header */
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
-  .id { display: flex; align-items: flex-end; gap: 22px; }
-  .me { width: 120px; height: 120px; border-radius: 18px; object-fit: cover; display: block; flex: none; }
-  h1 { margin: 0; font: 400 60px/1 "DM Serif Display", Georgia, serif; color: var(--name); letter-spacing: -0.01em; }
-  h1 em { color: var(--accent); }
-  .tag { margin-top: 10px; font: 15px "Fira Code", monospace; color: var(--accent); }
-  .mode { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; flex: none; }
-  .mode button { font: 13px "Fira Code", monospace; color: var(--muted); background: none; border: 0; padding: 2px 11px; border-radius: 999px; cursor: pointer; }
-  .mode button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-  .intro { margin: 40px 0 0 182px; max-width: 600px; color: var(--muted); font-size: 18px; }
-  .intro a { color: var(--fg); }
-
-  /* numbered sections: label in the left margin, content on the right */
-  .sec { display: grid; grid-template-columns: 150px 1fr; gap: 32px; margin-top: 64px; }
-  .sec > div { min-width: 0; }
-  .lab { font: 13px "Fira Code", monospace; color: var(--faint); padding-top: 3px; }
-  .lab b { color: var(--accent); font-weight: 400; }
-
-  /* work timeline; the filled dot is what's next */
-  .tl { position: relative; padding-left: 26px; }
-  .tl::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
-  .job { position: relative; display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; }
-  .job::before { content: ""; position: absolute; left: -25px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--accent); }
-  .job.next::before { background: var(--accent); }
-  .job img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
-  .job b { font-weight: 500; display: block; } .job span { color: var(--muted); font-size: 14.5px; }
-  .job small { font: 13px "Fira Code", monospace; color: var(--faint); }
-  .light-only, [data-theme="light"] .dark-only { display: none; }
-  [data-theme="light"] .light-only { display: block; }
-
-  /* projects */
-  .proj { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
-  .p { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; padding: 10px; margin: 0 -10px; border-radius: 10px; border: 0; transition: background-color 0.2s; }
-  a.p:hover { background: var(--soft); }
-  .p img { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
-  .p div { line-height: 1.4; }
-  .p b { font-weight: 500; font-size: 15px; display: block; }
-  .p span { color: var(--muted); font-size: 13.5px; display: block; margin-top: 2px; }
-  .p i { display: block; margin-top: 4px; font: normal 12px "Fira Code", monospace; color: var(--accent); }
-
-  /* photos: a roll of film that scrolls sideways */
-  .filmwrap { position: relative; }
-  .film { position: relative; background: var(--film); border-radius: 4px; padding: 0; overflow-x: auto; scrollbar-width: none; }
-  .film::-webkit-scrollbar { display: none; }
-  .holes { position: absolute; left: 0; right: 0; height: 9px; pointer-events: none; border-radius: 2px;
-           background: repeating-linear-gradient(90deg, transparent 0 9px, var(--bg) 9px 19px, transparent 19px 28px); }
-  .holes.t { top: 8px; } .holes.b { bottom: 7px; }
-  .frames { position: relative; display: flex; gap: 12px; padding: 24px 16px 22px; width: max-content; }
-  .photo { padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
-  .photo img { width: 200px; height: 134px; object-fit: cover; display: block; border-radius: 2px; transition: filter 0.2s; }
-  .photo:hover img { filter: brightness(1.12); }
-  .photo span { display: block; font: 10.5px "Fira Code", monospace; color: #d9a83a; margin-top: 6px; letter-spacing: 0.05em; }
-  .filmwrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 70px; border-radius: 0 4px 4px 0; pointer-events: none;
-                     background: linear-gradient(90deg, transparent, var(--film)); }
-  .more { margin-top: 10px; font: 13px "Fira Code", monospace; color: var(--muted); }
-
-  .end { margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
-  .end .big { font: 500 18px Inter, sans-serif; } .end .big a { border-bottom: 1.5px solid var(--accent); }
-  .end nav { display: flex; gap: 20px; font: 14px "Fira Code", monospace; color: var(--muted); } .end nav a { border: 0; display: inline-flex; align-items: center; gap: 7px; } .end nav svg { width: 15px; height: 15px; flex: none; } .end nav a:hover { color: var(--accent); }
-  .heart { color: var(--accent); }
-  .fine { margin-top: 18px; font: 12.5px "Fira Code", monospace; color: var(--faint); }
-
-  /* photo viewer */
-  .lightbox { position: fixed; inset: 0; z-index: 10; background: rgba(5, 6, 10, 0.92); display: flex; align-items: center; justify-content: center; }
-  .lightbox[hidden] { display: none; }
-  .lightbox figure { margin: 0; text-align: center; }
-  .lightbox img { max-width: 86vw; max-height: 80vh; border-radius: 6px; display: block; }
-  .lightbox figcaption { font: 13px "Fira Code", monospace; color: #c9c9d4; margin-top: 12px; }
-  .lb-btn { position: absolute; background: none; border: 0; color: #e8e8ee; font-size: 34px; cursor: pointer; padding: 12px 18px; }
-  .lb-btn:hover { color: #b79cff; }
-  .lb-close { top: 14px; right: 16px; font-size: 26px; }
-  .lb-prev { left: 12px; } .lb-next { right: 12px; }
-
-  @media (max-width: 760px) {
-    .wrap { padding: 40px 18px; }
-    .top { flex-direction: column-reverse; }
-    .mode { align-self: flex-end; }
-    .id { gap: 16px; } .me { width: 88px; height: 88px; border-radius: 14px; }
-    h1 { font-size: 46px; }
-    .intro { margin-left: 0; font-size: 17px; }
-    .sec { grid-template-columns: 1fr; gap: 14px; margin-top: 48px; }
-    .proj { grid-template-columns: 1fr; }
-    .photo img { width: 160px; height: 107px; }
-    .end .big { font-size: 16.5px; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500&family=Fira+Code:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=20261211122717" />
 </head>
-<body>
+<body class="home">
 <div class="wrap">
-  <header class="top">
-    <div class="id">
-      <img class="me" src="assets/headshot.jpg?v=3" alt="Muzi Li" />
-      <div><h1>Muzi <em>Li</em></h1><div class="tag">while true: learn()</div></div>
-    </div>
-    <div class="mode" role="group" aria-label="Color theme"><button type="button" data-set="light">light</button><button type="button" data-set="dark">dark</button></div>
+  <header>
+    <a class="mark" href="index.html">Muzi Li</a>
+    <nav><a href="projects.html">projects</a><a href="photos.html">photos</a></nav>
+    <button class="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </header>
 
-  <p class="intro">Data Science student at <a href="https://uwaterloo.ca">UWaterloo</a>, based in Toronto. Research assistant at the <a href="https://vip.uwaterloo.ca">VIP Lab</a>, teaching simulated humanoids to play tennis with <a href="https://yhc-1.github.io/yuhao-chen/">Dr. Yuhao Chen</a>. Enjoys learning new concepts and working on exciting projects.</p>
-
-  <main>
-    <section class="sec">
-      <div class="lab"><b>01</b> / work</div>
-      <div class="tl">
-        <div class="job next"><img src="assets/rockwell-logo.png" alt="" /><div><b><a href="https://www.rockwellautomation.com">Rockwell Automation</a></b><span>Robotics Research Intern, Data Engineering</span></div><small>2027</small></div>
-        <div class="job"><img class="dark-only" src="assets/viplab-logo-clear.png" alt="" /><img class="light-only" src="assets/viplab-logo-light.png" alt="" /><div><b><a href="https://vip.uwaterloo.ca">Vision and Image Processing Lab</a></b><span>Undergraduate Research Assistant</span></div><small>2026</small></div>
-        <div class="job"><img src="assets/qubot-logo-clear.png" alt="" /><div><b><a href="https://qubot.com">Qubot Technology</a></b><span>Algorithm Engineer Intern</span></div><small>2026</small></div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="lab"><b>02</b> / projects</div>
-      <div class="proj">
-        <a class="p" href="https://github.com/zimu1i/warehouse-perception-failure-explorer" target="_blank" rel="noopener"><img src="assets/projects/warehouse-perception.jpg" alt="" /><div><b>Warehouse Perception Explorer</b><span>finding detector failures without labels</span><i>oct 2026</i></div></a>
-        <a class="p" href="https://github.com/zimu1i/jax-transformer" target="_blank" rel="noopener"><img src="assets/projects/jax-transformer.svg" alt="" /><div><b>Transformer from Scratch</b><span>attention by hand in JAX</span><i>22 tests</i></div></a>
-        <a class="p" href="https://github.com/zimu1i/render-denoiser" target="_blank" rel="noopener"><img src="assets/projects/render-denoiser.png" alt="" /><div><b>Learned Denoiser</b><span>U-Net for Monte Carlo renders</span><i>+7.85 dB PSNR</i></div></a>
-        <a class="p" href="https://github.com/zimu1i/wimbledon-winner-prediction" target="_blank" rel="noopener"><img src="assets/projects/wimbledon.jpg" alt="" /><div><b>Wimbledon Prediction</b><span>XGBoost and SHAP, 120k matches</span><i>jun 2026</i></div></a>
-        <a class="p" href="https://github.com/zimu1i/legal-mind-rag" target="_blank" rel="noopener"><img src="assets/projects/legal-mind-rag.png" alt="" /><div><b>LegalMind</b><span>hybrid retrieval over corporate law</span><i>hit@3 0.96</i></div></a>
-        <div class="p"><img src="assets/projects/qubottalent.png" alt="" /><div><b>QubotTalent</b><span>AI recruiting pipeline</span><i>2,922 profiles / run</i></div></div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="lab"><b>03</b> / photos</div>
-      <div>
-        <div class="filmwrap"><div class="film">
-          <div class="frames"><div class="holes t"></div><div class="holes b"></div>
-            <button class="photo" data-full="assets/photos/notre-dame.jpg" data-caption="Notre-Dame Basilica, Montréal"><img src="assets/photos/notre-dame-thumb.jpg" alt="Notre-Dame Basilica, Montréal" loading="lazy" /><span>01A notre-dame</span></button>
-            <button class="photo" data-full="assets/photos/fountain-statue.jpg" data-caption="Lamplight and reflections"><img src="assets/photos/fountain-statue-thumb.jpg" alt="Lamplight and reflections" loading="lazy" /><span>02A lamplight</span></button>
-            <button class="photo" data-full="assets/photos/bernese.jpg" data-caption="Best friend"><img src="assets/photos/bernese-thumb.jpg" alt="Best friend" loading="lazy" /><span>03A best friend</span></button>
-            <button class="photo" data-full="assets/photos/ferris-wheel.jpg" data-caption="La Grande Roue de Montréal"><img src="assets/photos/ferris-wheel-thumb.jpg" alt="La Grande Roue de Montréal" loading="lazy" /><span>04A la grande roue</span></button>
-            <button class="photo" data-full="assets/photos/oratory.jpg" data-caption="Saint Joseph&#39;s Oratory, Montréal"><img src="assets/photos/oratory-thumb.jpg" alt="Saint Joseph&#39;s Oratory, Montréal" loading="lazy" /><span>05A the oratory</span></button>
-            <button class="photo" data-full="assets/photos/maple-taffy.jpg" data-caption="Maple taffy on snow"><img src="assets/photos/maple-taffy-thumb.jpg" alt="Maple taffy on snow" loading="lazy" /><span>06A maple taffy</span></button>
-            <button class="photo" data-full="assets/photos/pool-hall.jpg" data-caption="Pool hall after dark"><img src="assets/photos/pool-hall-thumb.jpg" alt="Pool hall after dark" loading="lazy" /><span>07A pool hall</span></button>
-            <button class="photo" data-full="assets/photos/black-lab.jpg" data-caption="Hello there"><img src="assets/photos/black-lab-thumb.jpg" alt="Hello there" loading="lazy" style="object-position: 50% 22%" /><span>08A hello there</span></button>
-          </div>
-        </div></div>
-        <div class="more">scroll the roll &rarr; · click a frame to enlarge</div>
-      </div>
-    </section>
+  <main class="build">
+    <h1 class="giant" aria-label="Muzi Li"><span aria-hidden="true"><b class="c1">M</b><b class="c2">u</b><b class="c3">z</b><b class="c4">i</b> <span class="li">Li</span></span></h1>
+    <div class="side">
+      <h2>Hi, I'm Muzi.</h2>
+      <p class="lede">Data science student who likes building robots that learn.</p>
+      <dl>
+        <dt>now</dt><dd>Research Assistant at the <a href="https://vip.uwaterloo.ca">VIP Lab</a>, teaching simulated humanoids to play tennis with <a href="https://yhc-1.github.io/yuhao-chen/">Dr. Yuhao Chen</a></dd>
+        <dt>next</dt><dd>Robotics Research Intern at <a href="https://www.rockwellautomation.com">Rockwell Automation</a>, 2027</dd>
+        <dt>study</dt><dd>Data Science at the <a href="https://uwaterloo.ca">University of Waterloo</a></dd>
+      </dl>
+    </div>
+    <div class="center"><div class="fig" role="img" aria-label="Muzi as a LEGO minifigure with long black hair, orange glasses, an argyle sweater and brown trousers"></div></div>
+    <div class="side r">
+      <span class="kick">the parts, 7 pieces</span>
+      <ol class="parts">
+        <li data-row="hair"><em>01</em><div><b>Reinforcement learning</b><span>humanoid tennis in sim, VIP Lab</span></div></li>
+        <li data-row="head"><em>02</em><div><b>PyTorch + JAX</b><span>a Transformer from scratch</span></div></li>
+        <li data-row="torso"><em>03</em><div><b>Python core</b><span>with C++ and SQL alongside</span></div></li>
+        <li data-row="arms"><em>04</em><div><b>Robotics</b><span>Rockwell Automation, 2027</span></div></li>
+        <li data-row="hands"><em>05</em><div><b>Retrieval</b><span>hybrid BM25 + dense, hit@3 0.96</span></div></li>
+        <li data-row="hips"><em>06</em><div><b>Pipelines</b><span>FastAPI + Docker</span></div></li>
+        <li data-row="legs"><em>07</em><div><b>Foundation</b><span>Data Science, UWaterloo</span></div></li>
+      </ol>
+    </div>
   </main>
+  <div class="below"><span class="mouse">hover to take me apart</span><span class="touch">tap to take me apart</span></div>
+  <div class="hi"><a href="mailto:muzi.li1@uwaterloo.ca">Say hi</a>
+      <div class="icons">
+        <a href="https://github.com/zimu1i" aria-label="GitHub"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <a href="https://www.linkedin.com/in/muzi-li01/" aria-label="LinkedIn"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zm4.94 12.24V6.17H2.54v7.22zm-1.2-8.2c.84 0 1.36-.56 1.36-1.25-.01-.71-.52-1.25-1.34-1.25S2.4 3.23 2.4 3.94c0 .69.52 1.25 1.32 1.25zm4.9 8.2V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.77-3.25-1.28 0-1.85.7-2.17 1.2V6.17H6.24c.03.68 0 7.22 0 7.22z"/></svg></a>
+        <a href="mailto:muzi.li1@uwaterloo.ca" aria-label="Email"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.2" y="3" width="13.6" height="10" rx="1.6"/><path d="M1.8 4 8 8.8 14.2 4" stroke-linejoin="round"/></svg></a>
+      </div></div>
 
-  <footer>
-    <div class="end"><div class="big">Say hi at <a href="mailto:muzi.li1@uwaterloo.ca">muzi.li1@uwaterloo.ca</a></div>
-      <nav><a href="https://github.com/zimu1i"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github</a><a href="https://www.linkedin.com/in/muzi-li01/"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="15" rx="2.6" fill="currentColor"/><g fill="var(--bg)"><circle cx="4.6" cy="4.4" r="1.15"/><rect x="3.6" y="6.3" width="2" height="6.2"/><path d="M7.3 6.3h1.9v.9c.4-.7 1.2-1.1 2.1-1.1 1.6 0 2.5 1 2.5 2.9v3.5h-2V9.4c0-.9-.3-1.5-1.1-1.5-.8 0-1.4.6-1.4 1.6v3H7.3z"/></g></svg>linkedin</a></nav></div>
-    <div class="fine">© 2026 Muzi Li · made with <span class="heart" aria-label="love">&#9829;</span> by Muzi</div>
-  </footer>
+  <footer><span>© 2026 Muzi Li · made with <span class="heart" aria-label="love">&#9829;</span> by Muzi</span><span>built brick by brick in Toronto</span></footer>
 </div>
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="lb-btn lb-close" aria-label="Close">✕</button>
-  <button class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
-  <figure><img alt="" /><figcaption></figcaption></figure>
-  <button class="lb-btn lb-next" aria-label="Next photo">›</button>
-</div>
-<script src="page.js?v=20261211085300"></script>
+<script src="page.js?v=20261211122717"></script>
+<script src="minifig.js?v=20261211122717"></script>
 </body>
 </html>

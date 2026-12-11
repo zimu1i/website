@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Photos · Muzi Li</title>
+<meta name="description" content="Photos by Muzi Li." />
+  <link rel="icon" href="favicon.ico?v=20261211085300" sizes="any" />
+  <link rel="icon" href="favicon-32.png?v=20261211085300" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.svg?v=20261211085300" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211085300" />
+  <meta name="theme-color" content="#1a1918" />
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500&family=Fira+Code:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="index.html">Muzi Li</a>
+    <nav><a href="projects.html">projects</a><a href="photos.html" aria-current="page">photos</a></nav>
+    <button class="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </header>
+
+  <main>
+    <h1 class="page-title">Photos</h1>
+    <p class="page-sub">Off the keyboard, behind a camera. Click one to see it large.</p>
+    <div class="photos">
+      <button class="photo" type="button" data-full="assets/photos/notre-dame.jpg" data-caption="Notre-Dame Basilica, Montréal"><img src="assets/photos/notre-dame-thumb.jpg" alt="Notre-Dame Basilica, Montréal" loading="lazy" /><span>Notre-Dame Basilica, Montréal</span></button>
+      <button class="photo" type="button" data-full="assets/photos/fountain-statue.jpg" data-caption="Lamplight and reflections"><img src="assets/photos/fountain-statue-thumb.jpg" alt="Lamplight and reflections" loading="lazy" /><span>Lamplight and reflections</span></button>
+      <button class="photo" type="button" data-full="assets/photos/bernese.jpg" data-caption="Best friend"><img src="assets/photos/bernese-thumb.jpg" alt="Best friend" loading="lazy" /><span>Best friend</span></button>
+      <button class="photo" type="button" data-full="assets/photos/ferris-wheel.jpg" data-caption="La Grande Roue de Montréal"><img src="assets/photos/ferris-wheel-thumb.jpg" alt="La Grande Roue de Montréal" loading="lazy" /><span>La Grande Roue de Montréal</span></button>
+      <button class="photo" type="button" data-full="assets/photos/oratory.jpg" data-caption="Saint Joseph&#39;s Oratory, Montréal"><img src="assets/photos/oratory-thumb.jpg" alt="Saint Joseph&#39;s Oratory, Montréal" loading="lazy" /><span>Saint Joseph&#39;s Oratory, Montréal</span></button>
+      <button class="photo" type="button" data-full="assets/photos/maple-taffy.jpg" data-caption="Maple taffy on snow"><img src="assets/photos/maple-taffy-thumb.jpg" alt="Maple taffy on snow" loading="lazy" /><span>Maple taffy on snow</span></button>
+      <button class="photo" type="button" data-full="assets/photos/pool-hall.jpg" data-caption="Pool hall after dark"><img src="assets/photos/pool-hall-thumb.jpg" alt="Pool hall after dark" loading="lazy" /><span>Pool hall after dark</span></button>
+      <button class="photo" type="button" data-full="assets/photos/black-lab.jpg" data-caption="Hello there"><img src="assets/photos/black-lab-thumb.jpg" alt="Hello there" loading="lazy" /><span>Hello there</span></button>
+    </div>
+  </main>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button class="lb-btn lb-next" aria-label="Next photo">›</button>
+  </div>
+
+  <footer><span>© 2026 Muzi Li · made with <span class="heart" aria-label="love">&#9829;</span> by Muzi</span><span>built brick by brick in Toronto</span></footer>
+</div>
+<script src="page.js?v=1"></script>
+</body>
+</html>
