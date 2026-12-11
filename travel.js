@@ -45,27 +45,12 @@ const PLACES = [
 
 const groupOf = (p) => p.country || p.name;
 
-// ---------- the lists under the map ----------
-(function lists() {
-  const been = PLACES.filter((p) => !p.wish), wish = PLACES.filter((p) => p.wish);
-  const groups = new Map();
-  for (const p of been) { if (!groups.has(groupOf(p))) groups.set(groupOf(p), []); groups.get(groupOf(p)).push(p); }
-  document.getElementById("been-count").textContent = `${been.length} places · ${groups.size} countries and regions`;
-  const row = (label, members) => {
-    const li = document.createElement("li"); li.dataset.group = label;
-    li.innerHTML = `<b>${label}</b>`;
-    return li;
-  };
-  const ul = document.getElementById("been");
-  for (const [label, members] of [...groups].sort((a, b) => b[1].length - a[1].length)) ul.appendChild(row(label, members));
-  const wl = document.getElementById("wish");
-  for (const p of wish) wl.appendChild(row(p.name, [p]));
-})();
-
 // ---------- the stud map ----------
 (function map() {
   const canvas = document.getElementById("map"), tip = document.getElementById("tip");
   if (!canvas || typeof WORLDMAP === "undefined") return;
+  const names = (wish) => PLACES.filter((p) => !!p.wish === wish).map((p) => (p.country ? `${p.name}, ${p.country}` : p.name)).join("; ");
+  canvas.setAttribute("aria-label", `World map built from LEGO studs. Been there: ${names(false)}. On my list: ${names(true)}.`);
   const { cols, rows, latMax, latMin, data } = WORLDMAP;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let pins = [], labels = [], cell = 0, cssW = 0, cssH = 0, start = null, hot = null, raf = 0;
@@ -79,7 +64,7 @@ const groupOf = (p) => p.country || p.name;
       const c = ((p.lon + 180) / 360) * cols - 0.5, r = ((latMax - p.lat) / (latMax - latMin)) * rows - 0.5;
       return { ...p, x: (c + 0.5) * cell, y: (r + 0.5) * cell, c, r, delay: 700 + c * 6, phase: i * 1.7 };
     });
-    labels = cssW < 600 ? [] : placeLabels(); // phones: the map is too small for labels; tap a stud, or read the lists below
+    labels = cssW < 600 ? [] : placeLabels(); // phones: the map is too small for labels; tap a stud for its name
   }
 
   // one label per country, at the closest free spot that avoids other labels and pins, preferring open sea
@@ -167,7 +152,7 @@ const groupOf = (p) => p.country || p.name;
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
 
-  // hover a stud for its name; hover a row in the lists to light up its places
+  // hover (or tap) a stud for its name
   const point = (e) => {
     const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     let best = null, bd = cell * 2.2;
@@ -180,10 +165,6 @@ const groupOf = (p) => p.country || p.name;
   canvas.addEventListener("pointermove", point);
   canvas.addEventListener("pointerdown", point); // taps on phones
   canvas.addEventListener("pointerleave", () => { hot = null; tip.classList.remove("on"); kick(); });
-  document.querySelectorAll(".places li").forEach((li) => {
-    li.addEventListener("pointerenter", () => { hot = li.dataset.group; kick(); });
-    li.addEventListener("pointerleave", () => { hot = null; kick(); });
-  });
 
   let rw = 0;
   new ResizeObserver(() => { if (canvas.clientWidth !== rw) { rw = canvas.clientWidth; layout(); kick(); } }).observe(canvas);

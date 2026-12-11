@@ -206,6 +206,9 @@ function buildSuitcase(subs) {
   return { bag, inner, half: -b.min.x, out: b.max.x };
 }
 
+const THEME_SECS = 0.9; // how long the light/dark switch takes
+const popIn = (t) => { t = Math.min(1, Math.max(0, t)); return t <= 0 ? 0 : 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2; }; // ease out, small overshoot
+
 async function main() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -348,6 +351,12 @@ async function main() {
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let last = performance.now();
+  // Warm-up: three.js compiles shaders and uploads textures the first time something is drawn, which would land
+  // on the first frame of a theme switch (whichever of lamp, plant or suitcase starts hidden). Do it now instead.
+  for (const o of [lamp, plant, bag]) o.visible = true;
+  renderer.compile(scene, camera);
+  for (const o of [lamp, plant, bag]) o.traverse((m) => { if (m.isMesh) for (const mat of [].concat(m.material)) for (const t of [mat.map, mat.alphaMap]) if (t) renderer.initTexture(t); });
+
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const a = still ? 1 : 1 - Math.exp(-dt * 7);
@@ -364,8 +373,10 @@ async function main() {
     }
     frame(); // camera, and the plant's spot beside the figure
     // theme: blend the lighting and swap lamp for plant
-    dk += ((isDark() ? 1 : 0) - dk) * (still ? 1 : 1 - Math.exp(-dt * 4));
-    const d = dk * dk * (3 - 2 * dk);
+    // a fixed-length tween (not an exponential chase), so a switch has no slow start and no long tail
+    const goal = isDark() ? 1 : 0;
+    dk = still ? goal : goal > dk ? Math.min(goal, dk + dt / THEME_SECS) : Math.max(goal, dk - dt / THEME_SECS);
+    const d = dk < 0.5 ? 4 * dk ** 3 : 1 - (-2 * dk + 2) ** 3 / 2; // ease in-out for the lights
     lamp.position.set(0, LAMP_Y + 70 * ease + 200 * (1 - d), LAMP_Z); // rises out of frame for light mode, and clear of the lifted hair
     lamp.visible = d > 0.002;
     spot.position.copy(lamp.position); glow.position.copy(lamp.position).y += 3;
@@ -373,12 +384,12 @@ async function main() {
     scene.environmentIntensity = 1 - 0.84 * d;
     key.intensity = 1.3 - 0.85 * d; key.color.copy(white).lerp(warm, d);
     amb.intensity = 0.2 + 0.1 * d; amb.color.copy(white).lerp(warm, d);
-    const p = 1 - d, grow = p <= 0 ? 0 : 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2; // ease out with a small overshoot
+    // the outgoing piece shrinks away first, then the incoming one pops in with a small overshoot
+    const grow = popIn((0.65 - dk) / 0.65), grownBag = popIn((dk - 0.35) / 0.65);
     plant.position.set(plantX + 24 * ease, FLOOR, plantZ); // steps aside with the hand when the figure comes apart (the camera pulls back too)
-    plant.visible = p > 0.002; plant.scale.setScalar(Math.max(grow, 0.001));
-    const grownBag = d <= 0 ? 0 : 1 + 2.2 * (d - 1) ** 3 + 1.2 * (d - 1) ** 2;
+    plant.visible = grow > 0.002; plant.scale.setScalar(Math.max(grow, 0.001));
     hop += ((bagHover ? 1 : 0) - hop) * (still ? 1 : 1 - Math.exp(-dt * 10));
-    bag.position.set(bagX + 24 * ease, FLOOR, bagZ); bag.visible = d > 0.002; bag.scale.setScalar(Math.max(grownBag, 0.001));
+    bag.position.set(bagX + 24 * ease, FLOOR, bagZ); bag.visible = grownBag > 0.002; bag.scale.setScalar(Math.max(grownBag, 0.001));
     bagBody.position.y = 3 * hop; bagBody.rotation.z = still ? 0 : -0.05 * hop * Math.sin(now / 90); // a little wiggle under the pointer
     renderer.render(scene, camera);
     if (trip) placeTrip(d);

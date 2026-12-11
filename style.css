@@ -114,14 +114,6 @@ a.project:hover { transform: translateY(-3px); border-color: var(--faint); }
 .legend { margin: 14px 0 0; font: 12px "Fira Code", monospace; color: var(--faint); display: flex; align-items: center; gap: 8px; }
 .legend span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .legend .wish-dot { margin-left: 14px; }
 .been-dot { background: var(--yellow); } .wish-dot { background: var(--blue); }
-.places { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-top: 40px; }
-.places h2 { margin: 0; font: 400 26px "DM Serif Display", serif; color: var(--fg); }
-.places ul { list-style: none; margin: 14px 0 0; padding: 0; columns: 3; column-gap: 28px; }
-.places section:last-child ul { columns: 1; }
-.places li { break-inside: avoid; padding: 6px 9px; margin: 0 -9px; border-radius: 8px; font-size: 14.5px; line-height: 1.45; transition: background-color .2s; }
-.places li:hover { background: var(--rowbg); }
-.places li b { display: block; font-weight: 500; color: var(--fg); }
-#wish li b { color: var(--blue); }
 
 /* ---------- phones and small windows ---------- */
 @media (max-width: 1000px) {
@@ -133,7 +125,6 @@ a.project:hover { transform: translateY(-3px); border-color: var(--faint); }
   .side.r { order: 3; padding-left: 0; }
   .page-title { font-size: 48px; margin-top: 44px; }
   .projects { grid-template-columns: 1fr; }
-  .places { grid-template-columns: 1fr; gap: 30px; } .places ul { columns: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .project, .photo img { transition: none; } }
 .below .touch { display: none; }

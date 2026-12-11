@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#1a1918" />
   <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500&family=Fira+Code:wght@400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=9" />
+<link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
 <div class="wrap">
@@ -26,20 +26,16 @@
     <h1 class="page-title">Travel</h1>
     <p class="page-sub">I love exploring new cities, food and languages.</p>
     <div class="map-wrap">
-      <canvas id="map" role="img" aria-label="World map built from LEGO studs, with the places listed below lit up"></canvas>
+      <canvas id="map" role="img" aria-label="World map built from LEGO studs with the places I have been and want to go lit up"></canvas>
       <span id="tip" class="tip" aria-hidden="true"></span>
     </div>
     <p class="legend"><span class="been-dot"></span>been there <span class="wish-dot"></span>on my list</p>
-    <div class="places">
-      <section><h2>Been there</h2><span class="kick" id="been-count"></span><ul id="been"></ul></section>
-      <section><h2>On my list</h2><span class="kick">next trips, someday</span><ul id="wish"></ul></section>
-    </div>
   </main>
 
   <footer><span>© 2026 Muzi Li · made with <span class="heart" aria-label="love">&#9829;</span> by Muzi</span><span>map from <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain)</span></footer>
 </div>
 <script src="page.js?v=1"></script>
 <script src="assets/worldmap.js?v=1"></script>
-<script src="travel.js?v=4"></script>
+<script src="travel.js?v=5"></script>
 </body>
 </html>
