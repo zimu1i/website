@@ -1,14 +1,16 @@
-/* muzi1i.dev: one stylesheet for home, projects and photos.
+/* muzi1i.dev: one stylesheet for home, projects, photos and travel.
    Dark is the default; the half-moon button sets data-theme="light" on <html>. */
 :root {
   --bg: #1a1918; --card: #201f1d; --fg: #ece8e1; --text: #c6c1b9; --dim: #8d8880; --faint: #66625b; --line: #2e2c29; --rowbg: #2a2825;
   --li-stroke: #3a3833;
+  --stud: #34322e; --stud-rim: #4a4741; /* land studs on the travel map */
   --red: #e0402f; --yellow: #f5c42c; --blue: #2a8fde; --green: #3fae55;
   --gold-text: #f5c42c; /* yellow for small text, deepened in light mode so it stays readable */
 }
 :root[data-theme="light"] {
   --bg: #faf6ec; --card: #f3ecdc; --fg: #221e19; --text: #4d463d; --dim: #7d7468; --faint: #988e80; --line: #e7dfcd; --rowbg: #f0e8d6;
   --li-stroke: #cfc5b2;
+  --stud: #e3dac8; --stud-rim: #f4eee2;
   --red: #d4311f; --yellow: #eaa908; --blue: #1f7fd0; --green: #2f9a48;
   --gold-text: #9a6a00;
   color-scheme: light;
@@ -46,7 +48,7 @@ footer .heart { color: var(--red); }
 .giant .li { color: transparent; -webkit-text-stroke: 1.5px var(--li-stroke); }
 .side { position: relative; padding-bottom: 50px; }
 .side:not(.r) { padding-bottom: 16px; } /* the intro is the taller column: keep it clear of the big name */
-.side.r { padding-left: clamp(24px, 9vw - 24px, 106px); } /* room for the light-mode plant beside the figure */
+.side.r { padding-left: clamp(24px, 9vw - 24px, 106px); padding-bottom: 0; } /* room for the plant or suitcase beside the figure */
 .side h2 { margin: 0 0 6px; font: 400 26px "DM Serif Display", serif; color: var(--fg); }
 .lede { margin: 0; color: var(--fg); }
 dl { margin: 16px 0 0; display: grid; grid-template-columns: 54px 1fr; gap: 5px 0; }
@@ -60,9 +62,12 @@ dd + dd { grid-column: 2; } /* a second entry under the same label */
 .fig canvas { position: absolute; top: 0; left: -90px; width: calc(100% + 180px); height: 100%; display: block; pointer-events: none; } /* wider than the column so turned, exploded hands are not cut off; .fig takes the pointer */
 .fig .still { position: absolute; top: 0; left: 50%; height: 100%; width: auto; translate: -50% 0; transition: opacity .4s; } /* a frame of the canvas itself, so the swap is seamless */
 .fig.live .still { opacity: 0; pointer-events: none; }
+.trip { position: absolute; display: none; border: 0; border-radius: 10px; z-index: 2; } /* kept over the dark-mode suitcase by minifig.js */
+.trip.on { display: block; }
+.trip:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 
-.parts { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; line-height: 1.45; }
-.parts li { display: grid; grid-template-columns: 26px 1fr; padding: 7px 9px; margin: 0 -9px; border-radius: 8px; transition: background-color .2s; }
+.parts { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13.5px; line-height: 1.32; } /* tight enough to start below the big name */
+.parts li { display: grid; grid-template-columns: 26px 1fr; padding: 4px 9px; margin: 0 -9px; border-radius: 8px; transition: background-color .2s; }
 .parts b { display: block; font-weight: 500; color: var(--fg); } .parts span { color: var(--dim); }
 .parts em { font: normal 12px "Fira Code", monospace; color: var(--faint); padding-top: 1px; }
 .parts li.on { background: var(--rowbg); } .parts li.on b, .parts li.on em { color: var(--gold-text); }
@@ -100,6 +105,24 @@ a.project:hover { transform: translateY(-3px); border-color: var(--faint); }
 .lb-btn:hover { color: var(--yellow); }
 .lb-close { top: 14px; right: 16px; font-size: 26px; } .lb-prev { left: 12px; } .lb-next { right: 12px; }
 
+/* ---------- travel: a world map made of studs ---------- */
+.map-wrap { position: relative; margin-top: 6px; }
+#map { display: block; width: 100%; }
+.tip { position: absolute; translate: -50% calc(-100% - 14px); padding: 3px 9px; border-radius: 6px; background: var(--card); border: 1px solid var(--yellow);
+  font: 12px "Fira Code", monospace; color: var(--fg); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.tip.on { opacity: 1; } .tip.wish { border-color: var(--blue); }
+.legend { margin: 14px 0 0; font: 12px "Fira Code", monospace; color: var(--faint); display: flex; align-items: center; gap: 8px; }
+.legend span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .legend .wish-dot { margin-left: 14px; }
+.been-dot { background: var(--yellow); } .wish-dot { background: var(--blue); }
+.places { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-top: 40px; }
+.places h2 { margin: 0; font: 400 26px "DM Serif Display", serif; color: var(--fg); }
+.places ul { list-style: none; margin: 14px 0 0; padding: 0; columns: 3; column-gap: 28px; }
+.places section:last-child ul { columns: 1; }
+.places li { break-inside: avoid; padding: 6px 9px; margin: 0 -9px; border-radius: 8px; font-size: 14.5px; line-height: 1.45; transition: background-color .2s; }
+.places li:hover { background: var(--rowbg); }
+.places li b { display: block; font-weight: 500; color: var(--fg); }
+#wish li b { color: var(--blue); }
+
 /* ---------- phones and small windows ---------- */
 @media (max-width: 1000px) {
   .wrap { padding: 24px 20px 44px; }
@@ -110,6 +133,7 @@ a.project:hover { transform: translateY(-3px); border-color: var(--faint); }
   .side.r { order: 3; padding-left: 0; }
   .page-title { font-size: 48px; margin-top: 44px; }
   .projects { grid-template-columns: 1fr; }
+  .places { grid-template-columns: 1fr; gap: 30px; } .places ul { columns: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .project, .photo img { transition: none; } }
 .below .touch { display: none; }

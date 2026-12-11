@@ -2,7 +2,8 @@
 // Point at the figure to take it apart (it turns a little toward the mouse); point at a piece, or a row
 // in the parts list, to highlight it. On touch screens a tap toggles it. If WebGL is unavailable the
 // still image inside .fig stays visible. Dark mode hangs a small lamp over the figure and lights it from there;
-// light mode swaps the lamp for a potted plant standing beside it.
+// light mode swaps the lamp for a potted plant standing beside it. In dark mode a suitcase stands beside the
+// figure instead, and links to the travel map (travel.html).
 import * as THREE from "three";
 import { LDrawLoader } from "./vendor/LDrawLoader.js";
 
@@ -127,6 +128,84 @@ function contactShadow() {
   return m;
 }
 
+// Travel stickers: little canvas decals for places from travel.js. Units are LDraw units, measured on part 37178
+// standing upright: its wide side faces +z and is flat at z = 13.3 between y -30 (under the lid rim) and y -48.
+// (The narrow end has two raised straps, so nothing goes there.)
+function sticker(w, h, draw) {
+  const c = document.createElement("canvas"); c.width = Math.round(w * 32); c.height = Math.round(h * 32);
+  const g = c.getContext("2d"); g.scale(32, 32); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4 }));
+}
+const SANS = "Outfit, system-ui, sans-serif", SERIF = '"DM Serif Display", Georgia, serif';
+function label(g, text, x, y, size, color, font = SANS, weight = 700) {
+  g.font = `${weight} ${size}px ${font}`; g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, x, y);
+}
+function dieCut(g, w, h, r, fill) { // a sticker: white die-cut edge around a coloured face
+  g.fillStyle = "#fbf8f1"; g.beginPath(); g.roundRect(0, 0, w, h, r); g.fill();
+  g.fillStyle = fill; g.beginPath(); g.roundRect(0.6, 0.6, w - 1.2, h - 1.2, Math.max(0, r - 0.6)); g.fill();
+}
+const STICKERS = [
+  // [x, y, w, h, tilt, draw] on the wide side
+  [-17, -36, 8.5, 8.5, 0.25, (g, w) => { // airmail: a plane in a red roundel
+    g.fillStyle = "#fbf8f1"; g.beginPath(); g.arc(w / 2, w / 2, w / 2, 0, 7); g.fill();
+    g.fillStyle = "#d4311f"; g.beginPath(); g.arc(w / 2, w / 2, w / 2 - 0.6, 0, 7); g.fill();
+    g.save(); g.translate(w / 2, w / 2); g.rotate(-0.7); g.fillStyle = "#fbf8f1";
+    g.beginPath(); g.ellipse(0, 0, 3.2, 0.55, 0, 0, 7); g.fill();
+    for (const k of [1, -1]) {
+      g.beginPath(); g.moveTo(0.6, 0); g.lineTo(-0.5, 2.8 * k); g.lineTo(-1.3, 2.8 * k); g.lineTo(-0.6, 0); g.fill();
+      g.beginPath(); g.moveTo(-2.4, 0); g.lineTo(-3.1, 1.3 * k); g.lineTo(-3.6, 1.3 * k); g.lineTo(-3.1, 0); g.fill();
+    }
+    g.restore();
+  }],
+  [-3, -34.5, 13, 5.5, -0.1, (g, w, h) => { // Paris, with the tricolour down the side
+    dieCut(g, w, h, 1, "#fbf8f1");
+    [["#1f4fa8", 0.6], ["#fbf8f1", 1.6], ["#d4311f", 2.6]].forEach(([c, x]) => { g.fillStyle = c; g.fillRect(x, 0.6, 1, h - 1.2); });
+    label(g, "PARIS", 8.6, h / 2 + 0.2, 3.4, "#1c2a55", SERIF, 400);
+  }],
+  [1, -43.5, 7, 7, -0.18, (g, w, h) => { // Beijing as a red seal
+    dieCut(g, w, h, 1.2, "#c8281c");
+    g.strokeStyle = "#fbf8f1"; g.lineWidth = 0.35; g.strokeRect(1.4, 1.4, w - 2.8, h - 2.8);
+    label(g, "北京", w / 2, h / 2 + 0.1, 2.9, "#fbf8f1", '"Songti SC", "Noto Serif SC", serif', 700);
+  }],
+  [-13, -44, 11, 6.5, 0.07, (g, w, h) => { // Japan: the rising sun
+    dieCut(g, w, h, 1.6, "#fbf8f1");
+    g.fillStyle = "#d4311f"; g.beginPath(); g.arc(2.9, h / 2, 1.6, 0, 7); g.fill();
+    label(g, "JAPAN", 7.3, h / 2 + 0.1, 2.1, "#221e19");
+  }],
+  [14, -44, 13, 6, -0.08, (g, w, h) => { // Canada: flag-red ends
+    dieCut(g, w, h, 1, "#fbf8f1");
+    g.fillStyle = "#d4311f"; g.fillRect(0.6, 0.6, 1.5, h - 1.2); g.fillRect(w - 2.1, 0.6, 1.5, h - 1.2);
+    label(g, "CANADA", w / 2, h / 2 + 0.1, 2.05, "#d4311f");
+  }],
+  [13, -35, 10, 7.5, 0.14, (g, w, h) => { // New York, taxi yellow with a checker band
+    dieCut(g, w, h, 1.2, "#f5c42c");
+    g.fillStyle = "#221e19"; for (let i = 0; i < 9; i++) g.fillRect(0.6 + i * 1.08, i % 2 ? h - 2.2 : h - 1.66, 1.08, 0.54);
+    label(g, "NEW", w / 2, 2.3, 2.3, "#221e19"); label(g, "YORK", w / 2, 4.5, 2.3, "#221e19");
+  }],
+];
+function addStickers(holderGroup) {
+  STICKERS.forEach(([x, y, w, h, tilt, draw], i) => {
+    const m = sticker(w, h, draw);
+    m.rotation.z = tilt; m.position.set(x, y, 13.42 + i * 0.02); // a hair off the plastic, later stickers on top
+    holderGroup.add(m);
+  });
+}
+
+// Dark mode: a reddish-brown rolling suitcase with its handle pulled up (37178), covered in travel stickers.
+const SUITCASE_SCALE = 0.65;
+function buildSuitcase(subs) {
+  const bag = new THREE.Group(), inner = new THREE.Group(), body = holder(subs["suitcase.ldr"], true);
+  addStickers(body);
+  body.rotation.y = 0.5; sitOn(body, 0); inner.add(body); inner.scale.setScalar(SUITCASE_SCALE); bag.add(inner); // turned so the stickered side faces you
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(44, 20), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false,
+    map: radial([[0, "rgba(0,0,0,.5)"], [1, "rgba(0,0,0,0)"]]) }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = 0.3; bag.add(sh);
+  bag.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(inner);
+  return { bag, inner, half: -b.min.x, out: b.max.x };
+}
+
 async function main() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -137,7 +216,7 @@ async function main() {
   const camera = new THREE.PerspectiveCamera(15, 1, 10, 3000);
 
   const loader = new LDrawLoader(); loader.setConditionalLineMaterial(THREE.LineBasicMaterial);
-  const [model, face, decor] = await Promise.all([loader.loadAsync("assets/lego/muzi.mpd?v=3"), faceDecal(), loader.loadAsync("assets/lego/decor.mpd?v=3")]);
+  const [model, face, decor] = await Promise.all([loader.loadAsync("assets/lego/muzi.mpd?v=3"), faceDecal(), loader.loadAsync("assets/lego/decor.mpd?v=4")]);
   const pieces = [];
   for (const g of model.children) {
     const info = PIECES[g.userData.fileName]; if (!info) continue;
@@ -159,23 +238,29 @@ async function main() {
   for (const g of decor.children) { g.traverse((o) => { if (o.isLineSegments) o.visible = false; }); subs[g.userData.fileName] = g; }
   const { lamp, bulbMat, halo } = buildLamp(subs), { plant, half: PLANT_HALF, out: PLANT_OUT } = buildPlant(subs);
   const LAMP_Y = HEAD_TOP + 23, LAMP_Z = 30; // bulb base height, and how far in front of the figure it hangs
-  scene.add(lamp, plant);
+  const { bag, inner: bagBody, half: BAG_HALF, out: BAG_OUT } = buildSuitcase(subs);
+  scene.add(lamp, plant, bag);
+  const trip = card.querySelector(".trip"), stage = card.querySelector(".center");
+  let bagHover = false, hop = 0;
+  if (trip) { trip.addEventListener("pointerenter", () => { bagHover = true; }); trip.addEventListener("pointerleave", () => { bagHover = false; }); }
   spot.target.position.set(0, FLOOR + 40, 0);
   const warm = new THREE.Color(0xffc890), white = new THREE.Color(0xffffff);
   const isDark = () => document.documentElement.dataset.theme !== "light";
   let dk = isDark() ? 1 : 0; // 1 = dark mode (lamp on), 0 = light mode (plant out); eased on theme switches
   const shelf = document.querySelector(".side.r .parts");
 
-  function placePlant(w, h, upp) { // beside the figure, clear of its hands, but inside the visible card and clear of the parts list
+  // a spot beside the figure for something `half` wide toward it and reaching `out` away from it: clear of the hands,
+  // inside the visible card and clear of the parts list; on phones (no room for a gap) it tucks in behind the figure
+  function besideFigure(half, out, upp) {
     const r = renderer.domElement.getBoundingClientRect(), mid = r.left + r.width / 2;
-    let x = FIG_HALF + 8 + PLANT_HALF;
-    x = Math.min(x, (Math.min(r.right, card.getBoundingClientRect().right) - 6 - mid) * upp - PLANT_OUT);
+    let x = FIG_HALF + 8 + half;
+    x = Math.min(x, (Math.min(r.right, card.getBoundingClientRect().right) - 6 - mid) * upp - out);
     const l = shelf && shelf.getBoundingClientRect();
-    if (l && l.left > mid && l.bottom > r.bottom - 400 && l.top < r.bottom) x = Math.min(x, (l.left - 14 - mid) * upp - PLANT_OUT);
-    // no room for a gap (phones): tuck it in behind the figure's side so it peeks out instead of being cut off
-    if (x < FIG_HALF + 4) { plantX = Math.max(x, FIG_HALF - 6); plantZ = -40; } else { plantX = x; plantZ = -30; }
+    if (l && l.left > mid && l.bottom > r.bottom - 400 && l.top < r.bottom) x = Math.min(x, (l.left - 14 - mid) * upp - out);
+    return x < FIG_HALF + 4 ? [Math.max(x, FIG_HALF - 6), -40] : [x, -30];
   }
-  let plantX = 0, plantZ = -30;
+  function placePlant(w, h, upp) { [plantX, plantZ] = besideFigure(PLANT_HALF, PLANT_OUT, upp); [bagX, bagZ] = besideFigure(BAG_HALF, BAG_OUT, upp); }
+  let plantX = 0, plantZ = -30, bagX = 0, bagZ = -30;
 
   host.appendChild(renderer.domElement); host.classList.add("live");
 
@@ -246,6 +331,21 @@ async function main() {
     r.addEventListener("pointerleave", () => { rowHot = null; tYaw = 0; syncRows(); });
   });
 
+  // the suitcase is a real link: a transparent <a> kept over it on screen (keyboard, middle-click and screen readers work)
+  const corners = [...Array(8)].map(() => new THREE.Vector3());
+  function placeTrip(d) {
+    const on = d > 0.5 && !apart();
+    trip.classList.toggle("on", on); if (!on) return;
+    const b = new THREE.Box3().setFromObject(bag.children[0]), r = renderer.domElement.getBoundingClientRect(), s0 = stage.getBoundingClientRect();
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, i = 0;
+    for (const cx of [b.min.x, b.max.x]) for (const cy of [b.min.y, b.max.y]) for (const cz of [b.min.z, b.max.z]) {
+      const p = corners[i++].set(cx, cy, cz).project(camera);
+      const sx = r.left + (p.x + 1) / 2 * r.width, sy = r.top + (1 - p.y) / 2 * r.height;
+      x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+    }
+    Object.assign(trip.style, { left: `${x0 - s0.left - 4}px`, top: `${y0 - s0.top - 4}px`, width: `${x1 - x0 + 8}px`, height: `${y1 - y0 + 8}px` });
+  }
+
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let last = performance.now();
   function tick(now) {
@@ -276,7 +376,12 @@ async function main() {
     const p = 1 - d, grow = p <= 0 ? 0 : 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2; // ease out with a small overshoot
     plant.position.set(plantX + 24 * ease, FLOOR, plantZ); // steps aside with the hand when the figure comes apart (the camera pulls back too)
     plant.visible = p > 0.002; plant.scale.setScalar(Math.max(grow, 0.001));
+    const grownBag = d <= 0 ? 0 : 1 + 2.2 * (d - 1) ** 3 + 1.2 * (d - 1) ** 2;
+    hop += ((bagHover ? 1 : 0) - hop) * (still ? 1 : 1 - Math.exp(-dt * 10));
+    bag.position.set(bagX + 24 * ease, FLOOR, bagZ); bag.visible = d > 0.002; bag.scale.setScalar(Math.max(grownBag, 0.001));
+    bagBody.position.y = 3 * hop; bagBody.rotation.z = still ? 0 : -0.05 * hop * Math.sin(now / 90); // a little wiggle under the pointer
     renderer.render(scene, camera);
+    if (trip) placeTrip(d);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

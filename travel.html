@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Travel · Muzi Li</title>
+<meta name="description" content="Places Muzi Li has been, and places on the list." />
+  <link rel="icon" href="favicon.ico?v=20261211141000" sizes="any" />
+  <link rel="icon" href="favicon-32.png?v=20261211141000" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.svg?v=20261211141000" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211141000" />
+  <meta name="theme-color" content="#1a1918" />
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500&family=Fira+Code:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=9" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="index.html">Muzi Li</a>
+    <nav><a href="projects.html">projects</a><a href="photos.html">photos</a></nav>
+    <button class="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </header>
+
+  <main>
+    <h1 class="page-title">Travel</h1>
+    <p class="page-sub">I love exploring new cities, food and languages.</p>
+    <div class="map-wrap">
+      <canvas id="map" role="img" aria-label="World map built from LEGO studs, with the places listed below lit up"></canvas>
+      <span id="tip" class="tip" aria-hidden="true"></span>
+    </div>
+    <p class="legend"><span class="been-dot"></span>been there <span class="wish-dot"></span>on my list</p>
+    <div class="places">
+      <section><h2>Been there</h2><span class="kick" id="been-count"></span><ul id="been"></ul></section>
+      <section><h2>On my list</h2><span class="kick">next trips, someday</span><ul id="wish"></ul></section>
+    </div>
+  </main>
+
+  <footer><span>© 2026 Muzi Li · made with <span class="heart" aria-label="love">&#9829;</span> by Muzi</span><span>map from <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain)</span></footer>
+</div>
+<script src="page.js?v=1"></script>
+<script src="assets/worldmap.js?v=1"></script>
+<script src="travel.js?v=4"></script>
+</body>
+</html>
