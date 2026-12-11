@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Muzi Li</title>
-  <link rel="icon" href="favicon.ico?v=20261210195204" sizes="any" />
-  <link rel="icon" href="favicon-32.png?v=20261210195204" type="image/png" sizes="32x32" />
-  <link rel="icon" href="favicon.svg?v=20261210195204" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261210195204" />
+  <link rel="icon" href="favicon.ico?v=20261211083545" sizes="any" />
+  <link rel="icon" href="favicon-32.png?v=20261211083545" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.svg?v=20261211083545" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211083545" />
   <meta name="theme-color" content="#111216" />
   <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
   <meta name="description" content="Muzi Li: Data Science at UWaterloo, reinforcement learning, ML and retrieval." />
@@ -22,226 +22,164 @@
   <meta property="og:image:alt" content="Muzi Li's portfolio page with pixel Muzi and Captain the cat" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://muzi1i.dev/og-image.png" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  :root { --bg: #111216; --fg: #e8e8ee; --muted: #b4b6c4; --dim: #8a8d9e; --purple: #b79cff; --yellow: #ffe08a; --orange: #ff9e64; --line: #25262f; }
-  :root[data-theme="light"] { --bg: #fbfaf7; --fg: #18191f; --muted: #464957; --dim: #6b6e7e; --purple: #6a45d6; --yellow: #1f1a14; --orange: #c4531a; --line: #e7e4dc; color-scheme: light; }
+  /* dark is the default; the light/dark pill switches to the butter-paper light theme */
+  :root { --bg: #111216; --fg: #e8e8ee; --muted: #a2a4b3; --faint: #7c7f8f; --line: #25262f; --accent: #b79cff; --name: #ffe08a; --soft: #191a20; --film: #23242c; }
+  :root[data-theme="light"] { --bg: #fffbea; --fg: #22201a; --muted: #6a6450; --faint: #8f8970; --line: #efe7c8; --accent: #6a45d6; --name: #22201a; --soft: #f8f0cf; --film: #141418; color-scheme: light; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  h2[id] { scroll-margin-top: 24px; }
-  body { margin: 0; transition: background-color 0.3s, color 0.3s; background: var(--bg); color: var(--muted); font: 16px/1.75 Inter, system-ui, sans-serif; }
-  a { color: var(--fg); text-decoration: underline; text-decoration-color: rgba(187, 154, 247, 0.45); text-underline-offset: 3px; }
-  a:hover { color: var(--purple); text-decoration-color: var(--purple); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 72px 24px 40px; display: grid; grid-template-columns: 1fr 250px; gap: 0 72px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.65 Inter, system-ui, sans-serif; transition: background-color 0.3s, color 0.3s; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 72px 32px 48px; }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 0.2s, color 0.2s; }
+  a:hover { border-color: var(--accent); }
 
-  header { grid-column: 1 / -1; margin-bottom: 44px; position: relative; }
-  .theme { position: absolute; top: 0; right: 0; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: none;
-           color: var(--yellow); cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s, color 0.2s; }
+  /* header */
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .id { display: flex; align-items: flex-end; gap: 22px; }
+  .me { width: 120px; height: 120px; border-radius: 18px; object-fit: cover; display: block; border: 1px solid var(--line); flex: none; }
+  h1 { margin: 0; font: 400 60px/1 "DM Serif Display", Georgia, serif; color: var(--name); letter-spacing: -0.01em; }
+  h1 em { color: var(--accent); }
+  .tag { margin-top: 10px; font: 15px "Fira Code", monospace; color: var(--accent); }
+  .mode { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; flex: none; }
+  .mode button { font: 13px "Fira Code", monospace; color: var(--muted); background: none; border: 0; padding: 2px 11px; border-radius: 999px; cursor: pointer; }
+  .mode button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .intro { margin: 40px 0 0 182px; max-width: 600px; color: var(--muted); font-size: 18px; }
+  .intro a { color: var(--fg); }
+
+  /* numbered sections: label in the left margin, content on the right */
+  .sec { display: grid; grid-template-columns: 150px 1fr; gap: 32px; margin-top: 64px; }
+  .sec > div { min-width: 0; }
+  .lab { font: 13px "Fira Code", monospace; color: var(--faint); padding-top: 3px; }
+  .lab b { color: var(--accent); font-weight: 400; }
+
+  /* work timeline; the filled dot is what's next */
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
+  .job { position: relative; display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; }
+  .job::before { content: ""; position: absolute; left: -25px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--accent); }
+  .job.next::before { background: var(--accent); }
+  .job img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
+  .job b { font-weight: 500; display: block; } .job span { color: var(--muted); font-size: 14.5px; }
+  .job small { font: 13px "Fira Code", monospace; color: var(--faint); }
   .light-only, [data-theme="light"] .dark-only { display: none; }
   [data-theme="light"] .light-only { display: block; }
-  .theme:hover { border-color: var(--purple); color: var(--purple); }
-  .theme svg { width: 18px; height: 18px; }
-  .theme .moon, [data-theme="light"] .theme .sun { display: none; }
-  [data-theme="light"] .theme .moon { display: block; }
-  .prompt { font: 500 14px "Fira Code", monospace; color: var(--dim); }
-  .prompt .l { color: var(--orange); } .prompt .p { color: var(--purple); } .prompt .a { color: var(--yellow); }
-  .name { display: flex; align-items: flex-end; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
-  h1 { font: 700 46px "Fira Code", monospace; color: var(--yellow); margin: 0; letter-spacing: -0.02em; line-height: 1; }
-  h1 span { color: var(--purple); animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .pets { display: flex; align-items: flex-end; gap: 3px; }
-  .mascot { width: 50px; height: 82px; image-rendering: pixelated; }
-  .cat { width: 40px; height: 34px; image-rendering: pixelated; }
-  nav { display: flex; gap: 16px; font: 13px "Fira Code", monospace; margin-left: 8px; padding-bottom: 2px; }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--purple); }
 
-  .intro { font-size: 16.5px; margin: 0; }
-  .status { font-size: 12.5px; margin-top: 18px; display: flex; align-items: center; gap: 9px; }
-  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+  /* projects */
+  .proj { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+  .p { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; padding: 10px; margin: 0 -10px; border-radius: 10px; border: 0; transition: background-color 0.2s; }
+  a.p:hover { background: var(--soft); }
+  .p img { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+  .p div { line-height: 1.4; }
+  .p b { font-weight: 500; font-size: 15px; display: block; }
+  .p span { color: var(--muted); font-size: 13.5px; display: block; margin-top: 2px; }
+  .p i { display: block; margin-top: 4px; font: normal 12px "Fira Code", monospace; color: var(--accent); }
 
-  h2 { font: 600 15px "Fira Code", monospace; color: var(--purple); margin: 56px 0 14px; }
-  h2 .l { color: var(--orange); }
-  .list { border-left: 1px solid var(--line); }
-  .row { display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; padding: 9px 0 9px 16px; align-items: start; }
-  .row img, .badge { width: 28px; height: 28px; border-radius: 7px; object-fit: contain; }
-  .badge { display: grid; place-items: center; background: #2a2463; color: var(--purple); font: 600 11px Inter; }
-  .row img.seal { border-radius: 50%; }
-  .t { color: var(--fg); font-weight: 500; font-size: 16px; }
-  .s { font-size: 14.5px; color: var(--dim); }
-  .d { font: 13px "Fira Code", monospace; color: var(--dim); white-space: nowrap; }
+  /* photos: a roll of film that scrolls sideways */
+  .filmwrap { position: relative; }
+  .film { position: relative; background: var(--film); border-radius: 4px; padding: 24px 0 22px; overflow-x: auto; scrollbar-width: none; }
+  .film::-webkit-scrollbar { display: none; }
+  .holes { position: absolute; left: 0; height: 9px; width: 1900px; pointer-events: none; border-radius: 2px;
+           background: repeating-linear-gradient(90deg, transparent 0 9px, var(--bg) 9px 19px, transparent 19px 28px); }
+  .holes.t { top: 8px; } .holes.b { bottom: 7px; }
+  .frames { display: flex; gap: 12px; padding: 0 16px; width: max-content; }
+  .photo { padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
+  .photo img { width: 200px; height: 134px; object-fit: cover; display: block; border-radius: 2px; transition: filter 0.2s; }
+  .photo:hover img { filter: brightness(1.12); }
+  .photo span { display: block; font: 10.5px "Fira Code", monospace; color: #d9a83a; margin-top: 6px; letter-spacing: 0.05em; }
+  .filmwrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 70px; border-radius: 0 4px 4px 0; pointer-events: none;
+                     background: linear-gradient(90deg, transparent, var(--film)); }
+  .more { margin-top: 10px; font: 13px "Fira Code", monospace; color: var(--muted); }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; display: block; transition: border-color 0.2s, transform 0.2s; }
-  .card:not(.static):hover { border-color: var(--purple); transform: translateY(-2px); }
-  .card img { width: 100%; aspect-ratio: 20 / 9; object-fit: cover; display: block; }
-  .card img.fit { object-fit: contain; background: #fff; }
-  .card div { padding: 12px 14px 14px; font-size: 14.5px; color: var(--muted); }
-  .card b { display: flex; justify-content: space-between; gap: 8px; color: var(--fg); font-weight: 500; font-size: 15.5px; margin-bottom: 2px; }
-  .card b small { font: 12.5px "Fira Code", monospace; color: var(--dim); white-space: nowrap; padding-top: 2px; }
+  .end { margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+  .end .big { font: 500 18px Inter, sans-serif; } .end .big a { border-bottom: 1.5px solid var(--accent); }
+  .end nav { display: flex; gap: 20px; font: 14px "Fira Code", monospace; color: var(--muted); } .end nav a { border: 0; } .end nav a:hover { color: var(--accent); }
+  .fine { margin-top: 18px; font: 12.5px "Fira Code", monospace; color: var(--faint); }
 
-  aside { position: sticky; top: 32px; align-self: start; }
-  aside h2 { margin-top: 4px; }
-  .news { border-left: 1px solid var(--line); padding-left: 16px; font-size: 14.5px; }
-  .news div { margin-bottom: 18px; }
-  .news b { color: var(--fg); font-weight: 500; }
-  .news .d { display: block; color: var(--yellow); opacity: 0.8; margin-bottom: 2px; }
-
-  footer { grid-column: 1 / -1; margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font: 13px "Fira Code", monospace; color: var(--dim); }
-  @media (max-width: 860px) {
-    .wrap { grid-template-columns: 1fr; padding: 48px 16px; }
-    nav { margin-left: 0; width: 100%; }
-    aside { position: static; margin-top: 56px; }
-    .grid { grid-template-columns: 1fr; }
-    h1 { font-size: 34px; }
-  }
-
-  .note { font-size: 15px; margin: -4px 0 14px; }
-  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .photo { padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: none; cursor: zoom-in; aspect-ratio: 1; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
-  .photo:hover { border-color: var(--purple); }
-  .photo:hover img { transform: scale(1.05); }
-  .lightbox { position: fixed; inset: 0; z-index: 10; background: rgba(5, 8, 20, 0.92); display: flex; align-items: center; justify-content: center; }
+  /* photo viewer */
+  .lightbox { position: fixed; inset: 0; z-index: 10; background: rgba(5, 6, 10, 0.92); display: flex; align-items: center; justify-content: center; }
   .lightbox[hidden] { display: none; }
   .lightbox figure { margin: 0; text-align: center; }
-  .lightbox img { max-width: 86vw; max-height: 80vh; border-radius: 8px; display: block; }
-  .lightbox figcaption { font: 13px "Fira Code", monospace; color: var(--muted); margin-top: 12px; }
-  .lb-btn { position: absolute; background: none; border: 0; color: var(--fg); font-size: 34px; cursor: pointer; padding: 12px 18px; }
-  .lb-btn:hover { color: var(--purple); }
+  .lightbox img { max-width: 86vw; max-height: 80vh; border-radius: 6px; display: block; }
+  .lightbox figcaption { font: 13px "Fira Code", monospace; color: #c9c9d4; margin-top: 12px; }
+  .lb-btn { position: absolute; background: none; border: 0; color: #e8e8ee; font-size: 34px; cursor: pointer; padding: 12px 18px; }
+  .lb-btn:hover { color: #b79cff; }
   .lb-close { top: 14px; right: 16px; font-size: 26px; }
   .lb-prev { left: 12px; } .lb-next { right: 12px; }
-  @media (max-width: 860px) { .photos { grid-template-columns: repeat(2, 1fr); } }
 
-  /* hero: tagline and terminal-style links */
-  .tagline { font: 500 18px "Fira Code", monospace; color: var(--purple); margin-top: 14px; }
-  .cmd { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font: 14.5px "Fira Code", monospace; }
-  .cmd, .toc { margin-left: 0; }
-  .cmd a { color: var(--fg); text-decoration: none; }
-  .cmd a::before { content: "> "; color: var(--orange); }
-  .cmd a:hover { color: var(--purple); }
-  .cmd.icons a { display: inline-flex; align-items: center; gap: 8px; }
-  .cmd.icons a::before { content: none; }
-  .cmd.icons svg { width: 16px; height: 16px; color: var(--orange); flex: none; }
-  .cmd.icons a:hover svg { color: var(--purple); }
-
-  /* experience: what I did + tags */
-  .did { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
-  .did li { margin: 2px 0; } .did li::marker { color: var(--purple); }
-  /* on wide screens, bullets stay on one line and may run under the date column */
-  @media (min-width: 1000px) { .row > div { min-width: 0; } .did li { white-space: nowrap; } }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .tags span { font: 12px "Fira Code", monospace; color: var(--purple); border: 1px solid rgba(187, 154, 247, 0.3); padding: 0 8px; border-radius: 999px; }
-
-  /* sidebar: jump-to nav and the now card */
-  .toc { border-left: 1px solid var(--line); padding-left: 16px; font: 14px "Fira Code", monospace; display: grid; gap: 6px; margin-bottom: 36px; }
-  .toc a { color: var(--dim); text-decoration: none; }
-  .toc a:hover { color: var(--fg); }
-  .toc a.on { color: var(--yellow); } .toc a.on::before { content: "> "; color: var(--orange); }
-  .nowcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 36px; font-size: 14px; }
-  .nowcard div { display: grid; grid-template-columns: 80px 1fr; gap: 8px; margin: 4px 0; }
-  .nowcard span { font: 13px "Fira Code", monospace; color: var(--yellow); padding-top: 1px; }
-
-  /* photo captions and the closing "let's chat" */
-  .photo { position: relative; }
-  .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; font: 12px "Fira Code", monospace; color: #fff; text-align: left;
-         background: linear-gradient(transparent, rgba(5, 8, 20, 0.85)); }
-  .cap { opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.25s; }
-  .photo:hover .cap, .photo:focus-visible .cap { opacity: 1; transform: none; }
-  .chat { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 28px; }
-  .chat h3 { margin: 0 0 6px; font: 700 22px "Fira Code", monospace; color: var(--yellow); }
-  .chat h3 span { color: var(--purple); }
-  .chat p { margin: 0 0 12px; }
-  .chat .cmd { margin-top: 0; }
-  @media (max-width: 860px) { .toc { display: none; } }
+  @media (max-width: 760px) {
+    .wrap { padding: 40px 18px; }
+    .top { flex-direction: column-reverse; }
+    .mode { align-self: flex-end; }
+    .id { gap: 16px; } .me { width: 88px; height: 88px; border-radius: 14px; }
+    h1 { font-size: 46px; }
+    .intro { margin-left: 0; font-size: 17px; }
+    .sec { grid-template-columns: 1fr; gap: 14px; margin-top: 48px; }
+    .proj { grid-template-columns: 1fr; }
+    .photo img { width: 160px; height: 107px; }
+    .end .big { font-size: 16.5px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <button class="theme" type="button" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
-    <div class="prompt"><span class="l">λ</span> :: <span class="p">~</span> <span class="a">&gt;&gt;</span> whoami</div>
-    <div class="name">
-      <h1>muzi li<span>_</span></h1>
-      <span class="pets"><img class="mascot" src="tools/muzi-chibi.png" alt="pixel Muzi" /><img class="cat" src="tools/captain-sit.png" alt="Captain the cat, sitting" /></span>
+  <header class="top">
+    <div class="id">
+      <img class="me" src="assets/headshot.jpg" alt="Muzi Li" />
+      <div><h1>Muzi <em>Li</em></h1><div class="tag">while true: learn()</div></div>
     </div>
-    <div class="tagline">while true: learn()</div>
+    <div class="mode" role="group" aria-label="Color theme"><button type="button" data-set="light">light</button><button type="button" data-set="dark">dark</button></div>
   </header>
 
+  <p class="intro">Data Science student at <a href="https://uwaterloo.ca">UWaterloo</a>, based in Toronto. Research assistant at the <a href="https://vip.uwaterloo.ca">VIP Lab</a>, teaching simulated humanoids to play tennis with <a href="https://yhc-1.github.io/yuhao-chen/">Dr. Yuhao Chen</a>. Enjoys learning new concepts and working on exciting projects.</p>
+
   <main>
-    <p class="intro">Data Science student at the <a href="https://uwaterloo.ca">University of Waterloo</a>, based in Toronto. Undergrad research assistant at the <a href="https://vip.uwaterloo.ca">Vision and Image Processing Lab</a>, teaching simulated humanoids to play tennis with <a href="https://yhc-1.github.io/yuhao-chen/">Dr. Yuhao Chen</a>. Enjoys learning new concepts and working on exciting projects. Off the keyboard: tennis, 15 years of dance, photography and hiking.</p>
-    <nav class="cmd icons"><a href="mailto:muzi.li1@uwaterloo.ca"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.3 4.2 8 8.8l5.7-4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>say hi</a><a href="https://github.com/zimu1i"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github</a><a href="https://www.linkedin.com/in/muzi-li01/"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="15" rx="2.6" fill="currentColor"/><g fill="var(--bg)"><circle cx="4.6" cy="4.4" r="1.15"/><rect x="3.6" y="6.3" width="2" height="6.2"/><path d="M7.3 6.3h1.9v.9c.4-.7 1.2-1.1 2.1-1.1 1.6 0 2.5 1 2.5 2.9v3.5h-2V9.4c0-.9-.3-1.5-1.1-1.5-.8 0-1.4.6-1.4 1.6v3H7.3z"/></g></svg>linkedin</a></nav>
+    <section class="sec">
+      <div class="lab"><b>01</b> / work</div>
+      <div class="tl">
+        <div class="job next"><img src="assets/rockwell-logo.png" alt="" /><div><b><a href="https://www.rockwellautomation.com">Rockwell Automation</a></b><span>Robotics Research Intern, Data Engineering</span></div><small>2027</small></div>
+        <div class="job"><img class="dark-only" src="assets/viplab-logo-clear.png" alt="" /><img class="light-only" src="assets/viplab-logo-light.png" alt="" /><div><b><a href="https://vip.uwaterloo.ca">Vision and Image Processing Lab</a></b><span>Undergraduate Research Assistant</span></div><small>2026</small></div>
+        <div class="job"><img src="assets/qubot-logo-clear.png" alt="" /><div><b><a href="https://qubot.com">Qubot Technology</a></b><span>Algorithm Engineer Intern</span></div><small>2026</small></div>
+      </div>
+    </section>
 
-    <h2 id="experience"><span class="l">λ</span> ~/experience</h2>
-    <div class="list">
-      <div class="row"><img src="assets/rockwell-logo.png" alt="" /><div><div class="t">Rockwell Automation</div><div class="s">Incoming Robotics Research Intern - Data Engineering</div></div><div class="d">Jan – Apr 2027</div></div>
-      <div class="row"><img class="dark-only" src="assets/viplab-logo-clear.png" alt="" /><img class="light-only" src="assets/viplab-logo-light.png" alt="" /><div><div class="t">Vision and Image Processing Lab</div><div class="s">Undergraduate Research Assistant · Waterloo, ON</div>
-        <ul class="did"><li>Teaching simulated humanoids to play tennis with reinforcement learning</li><li>Supervised by <a href="https://yhc-1.github.io/yuhao-chen/">Dr. Yuhao Chen</a></li></ul>
-        <div class="tags"><span>RL</span><span>humanoids</span><span>simulation</span></div></div><div class="d">Sep 2026 – now</div></div>
-      <div class="row"><img src="assets/qubot-logo-clear.png" alt="" /><div><div class="t">Qubot Technology</div><div class="s">Algorithm Engineer Intern · Shanghai</div>
-        <ul class="did"><li>Trained PPO agents in NVIDIA Isaac Sim for autonomous instrument navigation</li><li>Built QubotTalent, a recruiting pipeline scoring 2,922 profiles per run</li></ul>
-        <div class="tags"><span>PPO</span><span>Isaac Sim</span><span>AI recruiting</span></div></div><div class="d">May – Aug 2026</div></div>
-    </div>
+    <section class="sec">
+      <div class="lab"><b>02</b> / projects</div>
+      <div class="proj">
+        <a class="p" href="https://github.com/zimu1i/warehouse-perception-failure-explorer" target="_blank" rel="noopener"><img src="assets/projects/warehouse-perception.jpg" alt="" /><div><b>Warehouse Perception Explorer</b><span>finding detector failures without labels</span><i>oct 2026</i></div></a>
+        <a class="p" href="https://github.com/zimu1i/jax-transformer" target="_blank" rel="noopener"><img src="assets/projects/jax-transformer.svg" alt="" /><div><b>Transformer from Scratch</b><span>attention by hand in JAX</span><i>22 tests</i></div></a>
+        <a class="p" href="https://github.com/zimu1i/render-denoiser" target="_blank" rel="noopener"><img src="assets/projects/render-denoiser.png" alt="" /><div><b>Learned Denoiser</b><span>U-Net for Monte Carlo renders</span><i>+7.85 dB PSNR</i></div></a>
+        <a class="p" href="https://github.com/zimu1i/wimbledon-winner-prediction" target="_blank" rel="noopener"><img src="assets/projects/wimbledon.jpg" alt="" /><div><b>Wimbledon Prediction</b><span>XGBoost and SHAP, 120k matches</span><i>jun 2026</i></div></a>
+        <a class="p" href="https://github.com/zimu1i/legal-mind-rag" target="_blank" rel="noopener"><img src="assets/projects/legal-mind-rag.png" alt="" /><div><b>LegalMind</b><span>hybrid retrieval over corporate law</span><i>hit@3 0.96</i></div></a>
+        <div class="p"><img src="assets/projects/qubottalent.png" alt="" /><div><b>QubotTalent</b><span>AI recruiting pipeline</span><i>2,922 profiles / run</i></div></div>
+      </div>
+    </section>
 
-    <h2 id="projects"><span class="l">λ</span> ~/projects</h2>
-    <div class="grid">
-      <a class="card" href="https://github.com/zimu1i/warehouse-perception-failure-explorer" target="_blank" rel="noopener"><img src="assets/projects/warehouse-perception.jpg" alt="" /><div><b>Warehouse Perception Failure Explorer <small>Oct 2026</small></b>Label-blind review ranking by flip instability.</div></a>
-      <a class="card" href="https://github.com/zimu1i/jax-transformer" target="_blank" rel="noopener"><img class="fit" src="assets/projects/jax-transformer.svg" alt="" /><div><b>Transformer from Scratch in JAX <small>Sep 2026</small></b>Hand-written attention, Spanish to English, 22 tests.</div></a>
-      <a class="card" href="https://github.com/zimu1i/render-denoiser" target="_blank" rel="noopener"><img src="assets/projects/render-denoiser.png" alt="" /><div><b>Learned Denoiser <small>Aug 2026</small></b>U-Net for Monte Carlo renders, +7.85 dB PSNR.</div></a>
-      <a class="card" href="https://github.com/zimu1i/wimbledon-winner-prediction" target="_blank" rel="noopener"><img src="assets/projects/wimbledon.jpg" alt="" /><div><b>Wimbledon Prediction <small>Jun 2026</small></b>XGBoost and SHAP over 120k matches.</div></a>
-      <a class="card" href="https://github.com/zimu1i/legal-mind-rag" target="_blank" rel="noopener"><img src="assets/projects/legal-mind-rag.png" alt="" /><div><b>LegalMind <small>Jun 2026</small></b>Hybrid retrieval over Canadian corporate law.</div></a>
-      <div class="card static"><img src="assets/projects/qubottalent.png" alt="" /><div><b>QubotTalent <small>May 2026</small></b>AI recruiting pipeline, 2,922 profiles per run.</div></div>
-    </div>
-
-    <h2 id="photography"><span class="l">λ</span> ~/photography</h2>
-    <p class="note">I like capturing light, people and places. Click a photo to see it bigger.</p>
-    <div class="photos">
-      <button class="photo" data-full="assets/photos/notre-dame.jpg" data-caption="Notre-Dame Basilica, Montréal"><img src="assets/photos/notre-dame-thumb.jpg" alt="Notre-Dame Basilica, Montréal" loading="lazy" /><span class="cap">Notre-Dame Basilica, Montréal</span></button>
-      <button class="photo" data-full="assets/photos/fountain-statue.jpg" data-caption="Lamplight and reflections"><img src="assets/photos/fountain-statue-thumb.jpg" alt="Lamplight and reflections" loading="lazy" /><span class="cap">Lamplight and reflections</span></button>
-      <button class="photo" data-full="assets/photos/bernese.jpg" data-caption="Best friend"><img src="assets/photos/bernese-thumb.jpg" alt="Best friend" loading="lazy" /><span class="cap">Best friend</span></button>
-      <button class="photo" data-full="assets/photos/ferris-wheel.jpg" data-caption="La Grande Roue de Montréal"><img src="assets/photos/ferris-wheel-thumb.jpg" alt="La Grande Roue de Montréal" loading="lazy" /><span class="cap">La Grande Roue de Montréal</span></button>
-      <button class="photo" data-full="assets/photos/oratory.jpg" data-caption="Saint Joseph&#39;s Oratory, Montréal"><img src="assets/photos/oratory-thumb.jpg" alt="Saint Joseph&#39;s Oratory, Montréal" loading="lazy" /><span class="cap">Saint Joseph&#39;s Oratory, Montréal</span></button>
-      <button class="photo" data-full="assets/photos/maple-taffy.jpg" data-caption="Maple taffy on snow"><img src="assets/photos/maple-taffy-thumb.jpg" alt="Maple taffy on snow" loading="lazy" /><span class="cap">Maple taffy on snow</span></button>
-      <button class="photo" data-full="assets/photos/pool-hall.jpg" data-caption="Pool hall after dark"><img src="assets/photos/pool-hall-thumb.jpg" alt="Pool hall after dark" loading="lazy" /><span class="cap">Pool hall after dark</span></button>
-      <button class="photo" data-full="assets/photos/black-lab.jpg" data-caption="Hello there"><img src="assets/photos/black-lab-thumb.jpg" alt="Hello there" loading="lazy" /><span class="cap">Hello there</span></button>
-    </div>
-
-    <h2 id="education"><span class="l">λ</span> ~/education</h2>
-    <div class="list">
-      <div class="row"><img class="seal" src="assets/uwaterloo-seal.svg" alt="" /><div><div class="t">University of Waterloo</div><div class="s">BMath, Data Science (Honours, Co-op)</div></div><div class="d">2025 – 2030</div></div>
-    </div>
-
-    <section class="chat">
-      <h3>let's chat<span>_</span></h3>
-      <p>open to RL and ML research, robotics, or a game of tennis.</p>
-      <nav class="cmd"><a href="mailto:muzi.li1@uwaterloo.ca">muzi.li1@uwaterloo.ca</a></nav>
+    <section class="sec">
+      <div class="lab"><b>03</b> / photos</div>
+      <div>
+        <div class="filmwrap"><div class="film"><div class="holes t"></div><div class="holes b"></div>
+          <div class="frames">
+            <button class="photo" data-full="assets/photos/notre-dame.jpg" data-caption="Notre-Dame Basilica, Montréal"><img src="assets/photos/notre-dame-thumb.jpg" alt="Notre-Dame Basilica, Montréal" loading="lazy" /><span>01A notre-dame</span></button>
+            <button class="photo" data-full="assets/photos/fountain-statue.jpg" data-caption="Lamplight and reflections"><img src="assets/photos/fountain-statue-thumb.jpg" alt="Lamplight and reflections" loading="lazy" /><span>02A lamplight</span></button>
+            <button class="photo" data-full="assets/photos/bernese.jpg" data-caption="Best friend"><img src="assets/photos/bernese-thumb.jpg" alt="Best friend" loading="lazy" /><span>03A best friend</span></button>
+            <button class="photo" data-full="assets/photos/ferris-wheel.jpg" data-caption="La Grande Roue de Montréal"><img src="assets/photos/ferris-wheel-thumb.jpg" alt="La Grande Roue de Montréal" loading="lazy" /><span>04A la grande roue</span></button>
+            <button class="photo" data-full="assets/photos/oratory.jpg" data-caption="Saint Joseph&#39;s Oratory, Montréal"><img src="assets/photos/oratory-thumb.jpg" alt="Saint Joseph&#39;s Oratory, Montréal" loading="lazy" /><span>05A the oratory</span></button>
+            <button class="photo" data-full="assets/photos/maple-taffy.jpg" data-caption="Maple taffy on snow"><img src="assets/photos/maple-taffy-thumb.jpg" alt="Maple taffy on snow" loading="lazy" /><span>06A maple taffy</span></button>
+            <button class="photo" data-full="assets/photos/pool-hall.jpg" data-caption="Pool hall after dark"><img src="assets/photos/pool-hall-thumb.jpg" alt="Pool hall after dark" loading="lazy" /><span>07A pool hall</span></button>
+            <button class="photo" data-full="assets/photos/black-lab.jpg" data-caption="Hello there"><img src="assets/photos/black-lab-thumb.jpg" alt="Hello there" loading="lazy" /><span>08A hello there</span></button>
+          </div>
+        </div></div>
+        <div class="more">scroll the roll &rarr; · click a frame to enlarge</div>
+      </div>
     </section>
   </main>
 
-  <aside>
-    <nav class="toc" aria-label="Sections"><a href="#experience">~/experience</a><a href="#projects">~/projects</a><a href="#photography">~/photography</a><a href="#education">~/education</a></nav>
-
-    <!-- TODO(muzi): fill in the "now" card, then delete the hidden attribute so it shows -->
-    <div hidden>
-    <h2><span class="l">λ</span> ~/now</h2>
-    <div class="nowcard">
-      <div><span>learning</span></div>
-      <div><span>reading</span></div>
-      <div><span>training</span></div>
-      <div><span>listening</span></div>
-    </div>
-    </div>
-
-    <h2><span class="l">λ</span> ~/latest</h2>
-    <div class="news">
-      <div><span class="d">Nov 2026</span>Incoming <b>Robotics Research Intern - Data Engineering</b> at <a href="https://www.rockwellautomation.com">Rockwell Automation</a>.</div>
-      <div><span class="d">Oct 2026</span>Shipped the <a href="https://github.com/zimu1i/warehouse-perception-failure-explorer">Warehouse Perception Failure Explorer</a>, an honest look at label-blind review ranking.</div>
-      <div><span class="d">Sep 2026</span>Joined the <a href="https://vip.uwaterloo.ca">VIP Lab</a> to work on RL for humanoid tennis.</div>
-      <div><span class="d">Aug 2026</span>Wrapped up my internship at <a href="https://qubot.com">Qubot</a> in Shanghai.</div>
-    </div>
-  </aside>
-
-  <footer><span>muzi.li1@uwaterloo.ca · <a href="https://www.linkedin.com/in/muzi-li01/">linkedin</a> · <a href="https://github.com/zimu1i">github</a></span><span>made with ♥ by muzi</span></footer>
+  <footer>
+    <div class="end"><div class="big">Say hi at <a href="mailto:muzi.li1@uwaterloo.ca">muzi.li1@uwaterloo.ca</a></div>
+      <nav><a href="https://github.com/zimu1i">github</a><a href="https://www.linkedin.com/in/muzi-li01/">linkedin</a></nav></div>
+    <div class="fine">© 2026 Muzi Li · built by hand, Captain supervising</div>
+  </footer>
 </div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lb-btn lb-close" aria-label="Close">✕</button>
@@ -249,6 +187,6 @@
   <figure><img alt="" /><figcaption></figcaption></figure>
   <button class="lb-btn lb-next" aria-label="Next photo">›</button>
 </div>
-<script src="page.js?v=20261210195204"></script>
+<script src="page.js?v=20261211083545"></script>
 </body>
 </html>

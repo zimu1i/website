@@ -1,4 +1,4 @@
-// Photo viewer for the photography section (click a thumbnail to see it large; arrow keys and Esc work too), the sidebar's jump-to nav, and the light/dark switch.
+// Photo viewer for the filmstrip (click a frame to see it large; arrow keys and Esc work too), and the light/dark switch.
 
 // ---------- photo viewer ----------
 (function () {
@@ -26,35 +26,19 @@
   });
 })();
 
-// ---------- jump-to nav: highlight the section being read ----------
+// ---------- light / dark pill: switch themes and remember the choice ----------
 (function () {
-  const links = [...document.querySelectorAll(".toc a")];
-  if (!links.length) return;
-  const heads = links.map((a) => document.querySelector(a.getAttribute("href")));
-  const update = () => {
-    // the current section is the last heading that has scrolled above 40% of the window
-    let k = 0;
-    heads.forEach((h, j) => { if (h && h.getBoundingClientRect().top < innerHeight * 0.4) k = j; });
-    links.forEach((a, j) => a.classList.toggle("on", j === k));
-  };
-  addEventListener("scroll", update, { passive: true });
-  update();
-})();
-
-// ---------- sun / moon button: switch between dark and light, and remember the choice ----------
-(function () {
-  const btn = document.querySelector(".theme");
-  if (!btn) return;
+  const btns = [...document.querySelectorAll(".mode button")];
+  if (!btns.length) return;
   const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-  const sync = () => {
-    const light = root.dataset.theme === "light";
-    btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
-    if (meta) meta.content = light ? "#fbfaf7" : "#111216";
+  const apply = (mode) => {
+    if (mode === "light") root.dataset.theme = "light"; else delete root.dataset.theme;
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === mode)));
+    if (meta) meta.content = mode === "light" ? "#fffbea" : "#111216";
   };
-  btn.addEventListener("click", () => {
-    if (root.dataset.theme === "light") delete root.dataset.theme; else root.dataset.theme = "light";
-    try { localStorage.setItem("theme", root.dataset.theme || "dark"); } catch (e) {}
-    sync();
-  });
-  sync();
+  btns.forEach((b) => b.addEventListener("click", () => {
+    apply(b.dataset.set);
+    try { localStorage.setItem("theme", b.dataset.set); } catch (e) {}
+  }));
+  apply(root.dataset.theme === "light" ? "light" : "dark");
 })();
