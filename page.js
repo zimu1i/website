@@ -49,7 +49,7 @@
   const sync = () => {
     const light = root.dataset.theme === "light";
     btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
-    if (meta) meta.content = light ? "#f5f1fa" : "#16111d";
+    if (meta) meta.content = light ? "#fbfaf7" : "#111216";
   };
   btn.addEventListener("click", () => {
     if (root.dataset.theme === "light") delete root.dataset.theme; else root.dataset.theme = "light";
