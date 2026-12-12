@@ -1,9 +1,9 @@
 // Minifig Muzi on the home page, as a real 3D model built from LDraw LEGO parts (see assets/lego/).
 // Point at the figure to take it apart (it turns a little toward the mouse); point at a piece, or a row
 // in the parts list, to highlight it. On touch screens a tap toggles it. If WebGL is unavailable the
-// still image inside .fig stays visible. Dark mode hangs a small lamp over the figure and lights it from there;
-// light mode swaps the lamp for a potted plant standing beside it. In dark mode a suitcase stands beside the
-// figure instead, and links to the travel map (travel.html).
+// still image inside .fig stays visible. Dark mode hangs a small lamp over the figure and lights it from there,
+// with a wall switch beside the figure that turns the lamp off and on. Beside the figure stands a potted plant in
+// light mode, or in dark mode a suitcase that links to the travel map (travel.html).
 import * as THREE from "three";
 import { LDrawLoader } from "./vendor/LDrawLoader.js";
 
@@ -206,8 +206,8 @@ function buildSuitcase(subs) {
   return { bag, inner, half: -b.min.x, out: b.max.x };
 }
 
-const THEME_SECS = 0.9; // how long the light/dark switch takes
-const popIn = (t) => { t = Math.min(1, Math.max(0, t)); return t <= 0 ? 0 : 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2; }; // ease out, small overshoot
+const THEME_SECS = 1; // how long the light/dark switch takes
+const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }; // eases in and out: no jolt at either end
 
 async function main() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -243,11 +243,13 @@ async function main() {
   const LAMP_Y = HEAD_TOP + 23, LAMP_Z = 30; // bulb base height, and how far in front of the figure it hangs
   const { bag, inner: bagBody, half: BAG_HALF, out: BAG_OUT } = buildSuitcase(subs);
   scene.add(lamp, plant, bag);
-  const trip = card.querySelector(".trip"), stage = card.querySelector(".center");
+  const trip = card.querySelector(".trip"), stage = card.querySelector(".center"), toggle = card.querySelector(".switch");
+  let lampOn = true, lit = 1; // the wall switch: lamp on or off, and how lit the bulb is right now
+  if (toggle) toggle.addEventListener("click", () => { lampOn = !lampOn; toggle.setAttribute("aria-pressed", String(lampOn)); });
   let bagHover = false, hop = 0;
   if (trip) { trip.addEventListener("pointerenter", () => { bagHover = true; }); trip.addEventListener("pointerleave", () => { bagHover = false; }); }
   spot.target.position.set(0, FLOOR + 40, 0);
-  const warm = new THREE.Color(0xffc890), white = new THREE.Color(0xffffff);
+  const warm = new THREE.Color(0xffc890), white = new THREE.Color(0xffffff), moon = new THREE.Color(0x9db2e0);
   const isDark = () => document.documentElement.dataset.theme !== "light";
   let dk = isDark() ? 1 : 0; // 1 = dark mode (lamp on), 0 = light mode (plant out); eased on theme switches
   const shelf = document.querySelector(".side.r .parts");
@@ -262,8 +264,17 @@ async function main() {
     if (l && l.left > mid && l.bottom > r.bottom - 400 && l.top < r.bottom) x = Math.min(x, (l.left - 14 - mid) * upp - out);
     return x < FIG_HALF + 4 ? [Math.max(x, FIG_HALF - 6), -40] : [x, -30];
   }
-  function placePlant(w, h, upp) { [plantX, plantZ] = besideFigure(PLANT_HALF, PLANT_OUT, upp); [bagX, bagZ] = besideFigure(BAG_HALF, BAG_OUT, upp); }
-  let plantX = 0, plantZ = -30, bagX = 0, bagZ = -30;
+  // Layout is read only when it changes (not every frame), so a theme switch never waits on the page's layout.
+  let plantX = 0, plantZ = -30, bagX = 0, bagZ = -30, layoutDirty = true;
+  const view = { x: 0, y: 0, w: 1, h: 1 }; // the canvas within .center, in px
+  function measure(upp) {
+    [plantX, plantZ] = besideFigure(PLANT_HALF, PLANT_OUT, upp); [bagX, bagZ] = besideFigure(BAG_HALF, BAG_OUT, upp);
+    const r = renderer.domElement.getBoundingClientRect(), s0 = stage.getBoundingClientRect();
+    Object.assign(view, { x: r.left - s0.left, y: r.top - s0.top, w: r.width, h: r.height });
+    layoutDirty = false;
+  }
+  new ResizeObserver(() => { layoutDirty = true; }).observe(card);
+  if (document.fonts) document.fonts.ready.then(() => { layoutDirty = true; });
 
   host.appendChild(renderer.domElement); host.classList.add("live");
 
@@ -275,14 +286,14 @@ async function main() {
 
   function frame() {
     const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
-    if (w !== sizeW || h !== sizeH) { sizeW = w; sizeH = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    if (w !== sizeW || h !== sizeH) { sizeW = w; sizeH = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); layoutDirty = true; }
     // camera: assembled the figure sits low in the column; apart it pulls back to fit the lifted hair
     const ease = k * k * (3 - 2 * k);
     // assembled: feet near the bottom, figure scaled as if the canvas were the 640px column; apart: fit the lifted hair
     const scaleH = 146 * (h / (h - TOP_BLEED));
     const bottom = -76 - 24 * ease, viewH = scaleH * (1 + 0.36 * ease), cy = bottom + viewH / 2;
     const dist = viewH / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-    placePlant(w, h, scaleH / h);
+    if (layoutDirty) measure(scaleH / h);
     camera.position.set(0, cy + dist * 0.12, dist); camera.lookAt(0, cy, 0); // a little above, looking slightly down
   }
 
@@ -335,18 +346,29 @@ async function main() {
   });
 
   // the suitcase is a real link: a transparent <a> kept over it on screen (keyboard, middle-click and screen readers work)
-  const corners = [...Array(8)].map(() => new THREE.Vector3());
+  const corners = [...Array(8)].map(() => new THREE.Vector3()), tmp = new THREE.Vector3();
+  const toStage = (p) => [view.x + (p.x + 1) / 2 * view.w, view.y + (1 - p.y) / 2 * view.h]; // projected point -> px in .center
   function placeTrip(d) {
     const on = d > 0.5 && !apart();
     trip.classList.toggle("on", on); if (!on) return;
-    const b = new THREE.Box3().setFromObject(bag.children[0]), r = renderer.domElement.getBoundingClientRect(), s0 = stage.getBoundingClientRect();
+    const b = new THREE.Box3().setFromObject(bag.children[0]);
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, i = 0;
     for (const cx of [b.min.x, b.max.x]) for (const cy of [b.min.y, b.max.y]) for (const cz of [b.min.z, b.max.z]) {
-      const p = corners[i++].set(cx, cy, cz).project(camera);
-      const sx = r.left + (p.x + 1) / 2 * r.width, sy = r.top + (1 - p.y) / 2 * r.height;
+      const [sx, sy] = toStage(corners[i++].set(cx, cy, cz).project(camera));
       x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
     }
-    Object.assign(trip.style, { left: `${x0 - s0.left - 4}px`, top: `${y0 - s0.top - 4}px`, width: `${x1 - x0 + 8}px`, height: `${y1 - y0 + 8}px` });
+    Object.assign(trip.style, { left: `${x0 - 4}px`, top: `${y0 - 4}px`, width: `${x1 - x0 + 8}px`, height: `${y1 - y0 + 8}px` });
+  }
+  // the light switch sits on the "wall" behind the figure, to its left at about shoulder height (a little lower than a
+  // real one, so it is easy to find), kept inside the middle column so it never lands on the text beside it
+  let litShown = -1;
+  function placeSwitch(d) {
+    const on = d > 0.5 && !apart();
+    toggle.classList.toggle("on", on);
+    const [sx, sy] = toStage(tmp.set(-FIG_HALF - 16, FLOOR + 0.6 * (HEAD_TOP - FLOOR), -30).project(camera));
+    toggle.style.left = `${Math.max(sx, 18)}px`; toggle.style.top = `${sy}px`;
+    const shown = Math.round(lit * 50) / 50; // the plate catches the lamp's light
+    if (shown !== litShown) { litShown = shown; toggle.style.setProperty("--lit", (0.5 + 0.5 * shown).toFixed(2)); }
   }
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -372,27 +394,33 @@ async function main() {
       P.g.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { m.transparent = P.fade < 0.999 || m.map != null; m.opacity = P.fade; } });
     }
     frame(); // camera, and the plant's spot beside the figure
-    // theme: blend the lighting and swap lamp for plant
+    // theme: blend the lighting, bring the lamp down and swap the plant for the suitcase
     // a fixed-length tween (not an exponential chase), so a switch has no slow start and no long tail
     const goal = isDark() ? 1 : 0;
     dk = still ? goal : goal > dk ? Math.min(goal, dk + dt / THEME_SECS) : Math.max(goal, dk - dt / THEME_SECS);
     const d = dk < 0.5 ? 4 * dk ** 3 : 1 - (-2 * dk + 2) ** 3 / 2; // ease in-out for the lights
+    // the wall switch: a bulb comes on almost at once and dies away a little slower
+    lit = still ? (lampOn ? 1 : 0) : lampOn ? Math.min(1, lit + dt / 0.12) : Math.max(0, lit - dt / 0.35);
+    const L = d * lit, off = d * (1 - lit); // lamp light, and how much of the room is left to the moon
     lamp.position.set(0, LAMP_Y + 70 * ease + 200 * (1 - d), LAMP_Z); // rises out of frame for light mode, and clear of the lifted hair
     lamp.visible = d > 0.002;
     spot.position.copy(lamp.position); glow.position.copy(lamp.position).y += 3;
-    spot.intensity = 12 * d; glow.intensity = 700 * d; halo.material.opacity = d; bulbMat.emissiveIntensity = 1.25 * d;
-    scene.environmentIntensity = 1 - 0.84 * d;
-    key.intensity = 1.3 - 0.85 * d; key.color.copy(white).lerp(warm, d);
-    amb.intensity = 0.2 + 0.1 * d; amb.color.copy(white).lerp(warm, d);
-    // the outgoing piece shrinks away first, then the incoming one pops in with a small overshoot
-    const grow = popIn((0.65 - dk) / 0.65), grownBag = popIn((dk - 0.35) / 0.65);
+    spot.intensity = 12 * L; glow.intensity = 700 * L; halo.material.opacity = L; bulbMat.emissiveIntensity = 1.25 * L;
+    scene.environmentIntensity = 1 - 0.84 * d - 0.08 * off;
+    key.intensity = 1.3 - 0.85 * d - 0.1 * off; key.color.copy(white).lerp(warm, d).lerp(moon, off);
+    amb.intensity = 0.2 + 0.1 * d - 0.2 * off; amb.color.copy(white).lerp(warm, d).lerp(moon, off);
+    // the outgoing piece shrinks away as the incoming one grows in, overlapping a little in the middle;
+    // both ease in and out, with a small turn, so neither starts or stops with a jolt
+    const grow = smooth((0.6 - dk) / 0.6), grownBag = smooth((dk - 0.4) / 0.6);
     plant.position.set(plantX + 24 * ease, FLOOR, plantZ); // steps aside with the hand when the figure comes apart (the camera pulls back too)
-    plant.visible = grow > 0.002; plant.scale.setScalar(Math.max(grow, 0.001));
+    plant.visible = grow > 0.002; plant.scale.setScalar(Math.max(grow, 0.001)); plant.rotation.y = 0.5 * (1 - grow);
     hop += ((bagHover ? 1 : 0) - hop) * (still ? 1 : 1 - Math.exp(-dt * 10));
     bag.position.set(bagX + 24 * ease, FLOOR, bagZ); bag.visible = grownBag > 0.002; bag.scale.setScalar(Math.max(grownBag, 0.001));
+    bag.rotation.y = -0.5 * (1 - grownBag);
     bagBody.position.y = 3 * hop; bagBody.rotation.z = still ? 0 : -0.05 * hop * Math.sin(now / 90); // a little wiggle under the pointer
     renderer.render(scene, camera);
     if (trip) placeTrip(d);
+    if (toggle) placeSwitch(d);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

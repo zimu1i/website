@@ -65,6 +65,26 @@ dd + dd { grid-column: 2; } /* a second entry under the same label */
 .trip { position: absolute; display: none; border: 0; border-radius: 10px; z-index: 2; } /* kept over the dark-mode suitcase by minifig.js */
 .trip.on { display: block; }
 .trip:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+/* dark mode: a wall light switch for the hanging lamp, kept beside the figure by minifig.js. A cream plate with two
+   screws and a toggle that swings through its slot (up is on); --lit dims the plate when the lamp is off. */
+.switch { position: absolute; left: 0; top: 0; width: 26px; height: 42px; translate: -50% -50%; padding: 0; border: 0; border-radius: 3px; cursor: pointer; z-index: 2;
+  background: linear-gradient(165deg, #f8f4ec, #e4ddd1 65%, #d3cbbd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 1px rgba(0, 0, 0, .18), 1px 3px 5px rgba(0, 0, 0, .55);
+  filter: brightness(var(--lit, 1)); opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
+.switch.on { opacity: 1; visibility: visible; }
+.switch::before, .switch::after { content: ""; position: absolute; left: 50%; width: 5px; height: 5px; translate: -50% 0; border-radius: 50%;
+  background: linear-gradient(35deg, transparent 40%, rgba(70, 60, 50, .6) 40% 60%, transparent 60%), radial-gradient(circle at 35% 30%, #fffdf8, #b9b1a3);
+  box-shadow: 0 .5px .5px rgba(0, 0, 0, .3); }
+.switch::before { top: 4px; } .switch::after { bottom: 4px; }
+.switch .lever { position: absolute; left: 50%; top: 50%; width: 7px; height: 13px; translate: -50% -50%; border-radius: 2px; perspective: 30px;
+  background: #36312b; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .8), 0 .5px 0 rgba(255, 255, 255, .6); }
+.switch .lever::before { content: ""; position: absolute; left: 0; right: 0; bottom: 50%; height: 11px; border-radius: 3px 3px 2px 2px; transform-origin: 50% 100%; z-index: 1;
+  background: linear-gradient(#fffef9, #e2dbcf 60%, #c9c0b1); transform: rotateX(-42deg); transition: transform .16s cubic-bezier(.3, 0, .2, 1); }
+.switch .lever::after { content: ""; position: absolute; left: -1px; right: -1px; top: 55%; height: 5px; border-radius: 50%; background: rgba(0, 0, 0, .4);
+  filter: blur(1px); transition: translate .16s cubic-bezier(.3, 0, .2, 1); } /* the toggle's shadow, falling below it */
+.switch[aria-pressed="false"] .lever::before { transform: rotateX(-138deg); }
+.switch[aria-pressed="false"] .lever::after { translate: 0 7px; }
+.switch:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 
 .parts { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13.5px; line-height: 1.32; } /* tight enough to start below the big name */
 .parts li { display: grid; grid-template-columns: 26px 1fr; padding: 4px 9px; margin: 0 -9px; border-radius: 8px; transition: background-color .2s; }
