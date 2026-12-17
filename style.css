@@ -60,11 +60,14 @@ dd + dd { grid-column: 2; } /* a second entry under the same label */
 /* the minifig is a live 3D model (three.js + LDraw parts) drawn into a canvas that fills the column */
 .fig { position: absolute; left: 0; right: 0; bottom: 0; top: -100px; touch-action: pan-y; } /* top bleed must match TOP_BLEED in minifig.js */
 .fig canvas { position: absolute; top: 0; left: -90px; width: calc(100% + 180px); height: 100%; display: block; pointer-events: none; } /* wider than the column so turned, exploded hands are not cut off; .fig takes the pointer */
-.fig .still { position: absolute; top: 0; left: 50%; height: 100%; width: auto; translate: -50% 0; transition: opacity .4s; } /* a frame of the canvas itself, so the swap is seamless */
+.fig .still { position: absolute; top: 0; left: 50%; height: 100%; width: auto; translate: -50% 0; transition: opacity .4s, filter .8s; } /* a frame of the canvas itself, so the swap is seamless */
+/* light mode: the figure and plants cast a soft shadow down and to the right onto the wall behind, so they stand in the room */
+.fig canvas { transition: filter .8s; }
+:root[data-theme="light"] .fig canvas, :root[data-theme="light"] .fig .still { filter: drop-shadow(18px 12px 5px rgba(90, 58, 22, .13)) drop-shadow(34px 22px 22px rgba(90, 58, 22, .16)); }
 .fig.live .still { opacity: 0; pointer-events: none; }
 /* light mode: a string of bulbs draped across the top of the scene, drawn by page.js (fades with the theme switch) */
-.lights { position: absolute; left: -20px; right: -20px; top: -26px; height: 130px; pointer-events: none; opacity: 0; transition: opacity .9s; }
-:root[data-theme="light"] .lights { opacity: 1; }
+.lights { position: absolute; left: -20px; right: -20px; top: -26px; height: 130px; pointer-events: none; opacity: 0; transition: opacity .3s; } /* off quickly, before the lamp comes down */
+:root[data-theme="light"] .lights { opacity: 1; transition: opacity .6s .6s; } /* on only once the lamp has risen out of view (minifig.js, THEME_SECS) */
 .lights svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .lights .wire { fill: none; stroke: #4a3f35; stroke-width: 1.6; }
 .lights .glow { opacity: .75; }
