@@ -66,12 +66,14 @@ dd + dd { grid-column: 2; } /* a second entry under the same label */
 .lights { position: absolute; left: -20px; right: -20px; top: -26px; height: 130px; pointer-events: none; opacity: 0; transition: opacity .9s; }
 :root[data-theme="light"] .lights { opacity: 1; }
 .lights svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.lights .wire { fill: none; stroke: #5b5146; stroke-width: 1.3; }
-.lights .cap { fill: #4a4239; }
+.lights .wire { fill: none; stroke: #4a3f35; stroke-width: 1.6; }
 .lights .glow { opacity: .75; }
-.lights ellipse { stroke: rgba(160, 100, 25, .5); stroke-width: .8; }
-@media (prefers-reduced-motion: no-preference) { .lights .bulb.tw { animation: twinkle 3.2s ease-in-out infinite; } }
-@keyframes twinkle { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lights .bulb { animation: sway 5s ease-in-out infinite; } /* hanging bulbs swing a little */
+  .lights .bulb.tw { animation: twinkle 3.2s ease-in-out infinite, sway 5s ease-in-out infinite; }
+}
+@keyframes twinkle { 50% { opacity: .6; } }
+@keyframes sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
 .trip { position: absolute; display: none; border: 0; border-radius: 10px; z-index: 2; } /* kept over the dark-mode suitcase by minifig.js */
 .trip.on { display: block; }
 .trip:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
