@@ -216,6 +216,8 @@ async function main() {
   const scene = new THREE.Scene(); const { key, amb } = studioLights(renderer, scene);
   const spot = new THREE.SpotLight(0xffdcb0, 0, 0, 0.62, 0.85, 0), glow = new THREE.PointLight(0xffc888, 0, 40, 1.2);
   scene.add(spot, spot.target, glow);
+  // light mode: a cool light from behind and to the right, catching the figure's edges against the warm sunlight
+  const rim = new THREE.DirectionalLight(0xcfe0ff, 0); rim.position.set(110, 70, -140); scene.add(rim);
   const camera = new THREE.PerspectiveCamera(15, 1, 10, 3000);
 
   const loader = new LDrawLoader(); loader.setConditionalLineMaterial(THREE.LineBasicMaterial);
@@ -249,7 +251,7 @@ async function main() {
   let bagHover = false, hop = 0;
   if (trip) { trip.addEventListener("pointerenter", () => { bagHover = true; }); trip.addEventListener("pointerleave", () => { bagHover = false; }); }
   spot.target.position.set(0, FLOOR + 40, 0);
-  const warm = new THREE.Color(0xffc890), white = new THREE.Color(0xffffff), moon = new THREE.Color(0x9db2e0);
+  const warm = new THREE.Color(0xffc890), sunny = new THREE.Color(0xfff0d6), white = new THREE.Color(0xffffff), moon = new THREE.Color(0x9db2e0);
   const isDark = () => document.documentElement.dataset.theme !== "light";
   let dk = isDark() ? 1 : 0; // 1 = dark mode (lamp on), 0 = light mode (plant out); eased on theme switches
   const shelf = document.querySelector(".side.r .parts");
@@ -406,9 +408,11 @@ async function main() {
     lamp.visible = d > 0.002;
     spot.position.copy(lamp.position); glow.position.copy(lamp.position).y += 3;
     spot.intensity = 12 * L; glow.intensity = 700 * L; halo.material.opacity = L; bulbMat.emissiveIntensity = 1.25 * L;
-    scene.environmentIntensity = 1 - 0.84 * d - 0.08 * off;
-    key.intensity = 1.3 - 0.85 * d - 0.1 * off; key.color.copy(white).lerp(warm, d).lerp(moon, off);
+    // light mode is sunlit: a warm key from the upper left (the window), less flat studio fill, a cool rim behind
+    scene.environmentIntensity = 0.72 - 0.56 * d - 0.08 * off;
+    key.intensity = 1.75 - 1.3 * d - 0.1 * off; key.color.copy(sunny).lerp(warm, d).lerp(moon, off);
     amb.intensity = 0.2 + 0.1 * d - 0.2 * off; amb.color.copy(white).lerp(warm, d).lerp(moon, off);
+    rim.intensity = 1.1 * (1 - d);
     // the outgoing piece shrinks away as the incoming one grows in, overlapping a little in the middle;
     // both ease in and out, with a small turn, so neither starts or stops with a jolt
     const grow = smooth((0.6 - dk) / 0.6), grownBag = smooth((dk - 0.4) / 0.6);
